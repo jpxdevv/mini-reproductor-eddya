@@ -1,11 +1,4 @@
-# Lista ligada sencilla
-# ---------------------
-# HECHA PARA EL PROYECTO (no estaba entre los archivos del curso).
-# Se escribio a mano, sin listas de Python ni librerias, reutilizando el Nodo
-# del curso (nodo.py: item, siguiente).
-#
-# Uso en el proyecto: biblioteca de canciones (datos.py) y la lista de
-# canciones que guarda cada nodo de los arboles de busqueda (busqueda.py).
+
 from nodo import Nodo
 
 
