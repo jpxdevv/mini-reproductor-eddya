@@ -1,8 +1,4 @@
-# Lista doblemente ligada
-# -----------------------
-# HECHA PARA EL PROYECTO. Escrita a mano, sin listas de Python ni librerias.
-# Cada nodo tiene anterior y siguiente; la cabeza no tiene anterior y el
-# ultimo no tiene siguiente.
+
 from nodo_doble import NodoDoble
 
 
