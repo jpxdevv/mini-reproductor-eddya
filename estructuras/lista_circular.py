@@ -1,8 +1,4 @@
-# Lista ligada circular (sencilla)
-# --------------------------------
-# HECHA PARA EL PROYECTO. Escrita a mano, sin listas de Python ni librerias.
-# Usa el Nodo del curso (nodo.py: item, siguiente). El siguiente del ultimo
-# nodo es la cabeza, asi que nunca se llega a None.
+
 from nodo import Nodo
 
 
