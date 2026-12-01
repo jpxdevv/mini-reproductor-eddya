@@ -1,12 +1,4 @@
-# Lista doblemente ligada circular
-# --------------------------------
-# HECHA PARA EL PROYECTO (no estaba entre los archivos del curso).
-# Se escribio a mano, sin listas de Python ni librerias.
-#
-# Cada nodo tiene anterior y siguiente. Es circular: el siguiente del ultimo es
-# la cabeza y el anterior de la cabeza es el ultimo.
-#
-# Uso en el proyecto: lista de reproduccion (playlist.py).
+
 from nodo_doble import NodoDoble
 
 
