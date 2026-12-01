@@ -1,13 +1,4 @@
-# Deque (doble cola)
-# ------------------
-# HECHA PARA EL PROYECTO. El profe la explico en clase y pidio implementarla,
-# pero no la reviso (seccion 3 del PDF). Se escribio a mano, sin listas de
-# Python, sin collections.deque y sin librerias.
-#
-# Se puede insertar y sacar por los dos extremos en O(1) porque cada nodo
-# tiene anterior y siguiente.
-#
-# Uso en el proyecto: cola de reproduccion y "agregar a siguiente" (reproductor.py).
+
 from nodo_doble import NodoDoble
 
 
