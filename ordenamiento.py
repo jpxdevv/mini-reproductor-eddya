@@ -16,9 +16,9 @@ class Ordenador:
         """Regresa una copia ordenada de las canciones según la clave
         (1 nombre, 2 artista, 3 duración)."""
         copia = ListaLigada()
-        actual = canciones.cabeza
+        actual = canciones.primero()
         while actual is not None:
-            copia.agregar(actual.valor)
+            copia.insertar_final(actual.item)
             actual = actual.siguiente
         return self._merge_sort(copia, clave)
 
@@ -29,28 +29,20 @@ class Ordenador:
             return cancion.artista.lower()
         return cancion.duracion
 
-    def _longitud(self, lista):
-        n = 0
-        actual = lista.cabeza
-        while actual is not None:
-            n += 1
-            actual = actual.siguiente
-        return n
-
     def _merge_sort(self, lista, clave):
-        n = self._longitud(lista)
+        n = lista.size()
         if n <= 1:
             return lista
         mitad = n // 2
         izq = ListaLigada()
         der = ListaLigada()
-        actual = lista.cabeza
+        actual = lista.primero()
         i = 0
         while actual is not None:
             if i < mitad:
-                izq.agregar(actual.valor)
+                izq.insertar_final(actual.item)
             else:
-                der.agregar(actual.valor)
+                der.insertar_final(actual.item)
             i += 1
             actual = actual.siguiente
         return self._mezclar(self._merge_sort(izq, clave),
@@ -58,20 +50,20 @@ class Ordenador:
 
     def _mezclar(self, a, b, clave):
         resultado = ListaLigada()
-        x = a.cabeza
-        y = b.cabeza
+        x = a.primero()
+        y = b.primero()
         while x is not None and y is not None:
-            if self._valor(x.valor, clave) <= self._valor(y.valor, clave):
-                resultado.agregar(x.valor)
+            if self._valor(x.item, clave) <= self._valor(y.item, clave):
+                resultado.insertar_final(x.item)
                 x = x.siguiente
             else:
-                resultado.agregar(y.valor)
+                resultado.insertar_final(y.item)
                 y = y.siguiente
         while x is not None:
-            resultado.agregar(x.valor)
+            resultado.insertar_final(x.item)
             x = x.siguiente
         while y is not None:
-            resultado.agregar(y.valor)
+            resultado.insertar_final(y.item)
             y = y.siguiente
         return resultado
 
@@ -91,8 +83,4 @@ class Ordenador:
         if op not in ("1", "2", "3"):
             print("Opción inválida.")
             return
-        ordenadas = self.ordenar(biblioteca, int(op))
-        actual = ordenadas.cabeza
-        while actual is not None:
-            print(actual.valor)
-            actual = actual.siguiente
+        self.ordenar(biblioteca, int(op)).mostrar()
