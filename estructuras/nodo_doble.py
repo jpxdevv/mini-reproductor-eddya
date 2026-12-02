@@ -1,7 +1,4 @@
-# Nodo doble
-# ----------
-# HECHO PARA EL PROYECTO. Es la pieza de la lista doble, la lista doble
-# circular y la deque. Tiene anterior y siguiente.
+
 
 
 class NodoDoble:

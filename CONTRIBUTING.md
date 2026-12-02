@@ -1,4 +1,4 @@
-# Cómo trabajar con Git (guía para principiantes)
+# Cómo trabajar con Git 
 
 La idea es sencilla: **cada quien tiene su propia rama** y trabaja ahí. Cuando termina algo, lo sube y pide que se junte con `main` mediante un *pull request*. Así nadie le borra el trabajo a nadie.
 
