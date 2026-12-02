@@ -1,6 +1,6 @@
 """
 ordenamiento.py — Ordenamiento de canciones (2.7 del PDF)
-Responsable: SEBAS
+Responsable: Chris
 Algoritmo:   Merge sort o quicksort del curso, sobre una copia (la biblioteca no cambia).
 Se conecta:  cancion.py, datos.py, main.py (opción 10)
 
@@ -82,10 +82,6 @@ class Ordenador:
         op = input("Opción: ").strip()
         if op == "0":
             return
-        if op not in ("1", "2", "3"):
-            print("Opción inválida.")
-            return
-        self.ordenar(biblioteca, int(op)).mostrar()
         if op not in ("1", "2", "3"):
             print("Opción inválida.")
             return
