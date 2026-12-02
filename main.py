@@ -19,17 +19,37 @@ from ordenamiento import Ordenador
 def elegir_cancion():
     """Pide un ID y regresa esa canción de la biblioteca (la usan todos los menús)."""
     # TODO (Chris): pedir el ID con try/except y buscarlo en la biblioteca
-    raise NotImplementedError("Chris")
+    if biblioteca is None:
+        print("La biblioteca todavía no está cargada.")
+        return None
+    try:
+        id = int(input("ID de la canción: ").strip())
+    except ValueError:
+        print("ID inválido.")
+        return None
+    actual = biblioteca.primero()
+    while actual is not None:
+        if actual.item.id == id:
+            return actual.item
+        actual = actual.siguiente
+    print("No existe una canción con ese ID.")
+    return None
 
 
 def agregar_a_cola():
     # TODO (Chris): elegir una canción y pasársela a reproductor.agregar_a_cola
-    raise NotImplementedError("Chris")
+    cancion = elegir_cancion()
+    if cancion is not None:
+        reproductor.agregar_a_cola(cancion)
+        print("Agregada a la cola.")
 
 
 def agregar_siguiente():
     # TODO (Chris): elegir una canción y pasársela a reproductor.agregar_siguiente
-    raise NotImplementedError("Chris")
+    cancion = elegir_cancion()
+    if cancion is not None:
+        reproductor.agregar_siguiente(cancion)
+        print("Agregada para sonar a continuación.")
 
 
 def mostrar_menu():
@@ -52,6 +72,12 @@ def mostrar_menu():
 
 
 # TODO (Chris): si la playlist está vacía al reproducir, llenarla con 10 aleatorias
+def reproducir():
+    if playlist.esta_vacia():
+        playlist.llenar_aleatorio(biblioteca, 10)
+    reproductor.menu_reproduccion()
+
+
 biblioteca = None
 try:
     biblioteca = cargar_canciones()
