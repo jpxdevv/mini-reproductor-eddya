@@ -160,7 +160,3 @@ class Favoritos:
                 return
             else:
                 print("Opción inválida.")
-            elif op == "0":
-                return
-            else:
-                print("Opción inválida.")
