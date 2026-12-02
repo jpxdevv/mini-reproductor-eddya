@@ -17,17 +17,16 @@ class Playlist:
     """Lista de reproducción con canción actual, repetir y aleatorio."""
 
     def __init__(self):
-        self.lista = ListaDobleCircular()  # aqui viven las canciones
-        self.actual = None                 # nodo de la que esta sonando
+        self.lista = ListaDobleCircular()  # todas las canciones
+        self.actual = None                 # nos ubicamos en los nodos que estan sonando
         self.repetir = False               # empieza apagado
-        self.aleatorio = None              # lista revuelta, None si esta apagado
+        self.aleatorio = None              # lista revuelta,none esta apagado
 
-    def esta_vacia(self):
-        """Regresa True si no hay canciones."""
+    def esta_vacia(self): # regresa true si no hay canciones
         return self.lista.is_empty()
 
     def agregar(self, cancion):
-        """Agrega una canción al final."""
+       #agrega una cancion al final
         if self.aleatorio is not None:  # si cambia la playlist, apagamos el aleatorio
             self.alternar_aleatorio()
         nodo = self.lista.insertar_final(cancion)
@@ -35,24 +34,24 @@ class Playlist:
             self.actual = nodo
 
     def eliminar(self, id):
-        """Quita la canción con ese ID."""
-        if self.aleatorio is not None:  # si cambia la playlist, apagamos el aleatorio
+        #quita la cancion con ese id
+        if self.aleatorio is not None:  # si cambia la playlist, apago el aleatorio
             self.alternar_aleatorio()
 
-        # 1. busca el nodo dando vuelta a la lista hasta encontrarlo
+        # 1. busco el nodo dando vuelta a la lista hasta encontrarlo
         encontrado = self.buscar_nodo(id)
         if encontrado is None:  # no esta en la playlist
             print("Esa cancion no esta en la playlist")
             return False
 
-        # 2. si borramos la que esta sonando, la actual pasa a la siguiente
+        # 2. si borro la que esta sonando, la actual pasa a la siguiente
         if encontrado is self.actual:
             if self.lista.size() == 1:  # era la unica, se queda sin actual
                 self.actual = None
             else:
                 self.actual = encontrado.siguiente
 
-        # 3. ya la quitamos de la lista
+        # 3. lo quito de la lista
         self.lista.eliminar_nodo(encontrado)
         return True
 
@@ -63,29 +62,29 @@ class Playlist:
             return
         nodo = self.lista.cabeza
         i = 0
-        while i < self.lista.size():  # una sola vuelta, si no se cicla para siempre
+        while i < self.lista.size():  # solo le doy una vuelta por que si no se cicla para siepre
             marca = "->" if nodo is self.actual else "  "
             print(f"{marca} {i}. {nodo.item}")
             nodo = nodo.siguiente
             i += 1
 
     def mover(self, origen, destino):
-        """Cambia una canción de lugar."""
-        if self.aleatorio is not None:  # si cambia la playlist, apagamos el aleatorio
+        #cambia la cancion de lugar 
+        if self.aleatorio is not None:  # si se cambia la playlist cambia el aleatorio 
             self.alternar_aleatorio()
         era_actual = self.actual is self.lista.obtener_nodo(origen)  # se mueve la que esta sonando?
-        cancion = self.lista.eliminar_en(origen)    # paso A: la sacamos
+        cancion = self.lista.eliminar_en(origen)    # paso 1  la sacamos
         if cancion is None:                         # la posicion no existe
             print("Esa posicion no existe")
             return False
-        nuevo = self.lista.insertar_en(destino, cancion)  # paso B: la metemos y guardamos el nodo nuevo
-        if era_actual:                              # si era la actual, apuntamos al nodo nuevo
+        nuevo = self.lista.insertar_en(destino, cancion)  # paso 2:la metemos y guardamos el nodo nuevo
+        if era_actual:                              # si era la actual, apunto al nuevo nodo
             self.actual = nuevo
         return True
 
     def seleccionar(self, posicion):
         """Pone como actual la canción de esa posición."""
-        nodo = self.lista.obtener_nodo(posicion)  # buscamos el nodo de esa posicion
+        nodo = self.lista.obtener_nodo(posicion)  # busco el nodo en esa posicion
         if nodo is None:                          # la posicion no existe
             print("Esa posicion no existe")
             return False
@@ -93,27 +92,25 @@ class Playlist:
         return True
 
     def cancion_actual(self):
-        """Regresa la canción que está sonando."""
-        if self.actual is None:  # playlist vacia: no hay nada sonando
+        if self.actual is None:  # si la playlist esta vacia entonces no hay nada sonando
             return None
         return self.actual.item  # el nodo guarda la cancion en .item
 
     def siguiente(self):
-        """Avanza a la siguiente canción; regresa None si se acabó y no está en repetir."""
-        if self.actual is None:                 # playlist vacia: no hay nada que avanzar
+        if self.actual is None:                 # si la playlist esta vacia no hay nada que avanzar
             return None
         if self.actual is self.lista_activa().ultimo() and not self.repetir:  # se acabo y no hay repetir
             return None
-        self.actual = self.actual.siguiente     # avanzamos (del ultimo vuelve al primero)
+        self.actual = self.actual.siguiente     # avanzamos 
         return self.actual.item
 
     def anterior(self):
         """Regresa a la canción anterior."""
         if self.actual is None:                 # playlist vacia
             return None
-        if self.actual is self.lista_activa().cabeza and not self.repetir:  # estamos en la primera y no hay repetir
+        if self.actual is self.lista_activa().cabeza and not self.repetir:  # estoy  en la primera y no hay repetir
             return None
-        self.actual = self.actual.anterior      # retrocedemos (de la primera vuelve a la ultima)
+        self.actual = self.actual.anterior      # retrocedemos 
         return self.actual.item
 
     def alternar_repetir(self):
@@ -133,17 +130,14 @@ class Playlist:
         return None
 
     def contiene(self, id):
-        """Regresa True si la cancion con ese id ya esta en la playlist."""
         return self.buscar_nodo(id) is not None
 
     def lista_activa(self):
-        """Regresa la lista revuelta si el aleatorio esta prendido, si no la original."""
         if self.aleatorio is not None:
             return self.aleatorio
         return self.lista
 
     def llenar_aleatorio(self, biblioteca, n=10):
-        """Si la lista está vacía, mete n canciones al azar sin repetir."""
         if not self.esta_vacia():                           # solo se llena si esta vacia
             print("La playlist ya tiene canciones")
             return
@@ -156,7 +150,6 @@ class Playlist:
                 self.agregar(cancion)
 
     def alternar_aleatorio(self):
-        """Prende o apaga el aleatorio SIN modificar el orden original."""
         if self.aleatorio is None:                      # estaba apagado, lo encendemos
             self.aleatorio = ListaDobleCircular()
             if self.actual is not None:                 # la que suena va primero
@@ -182,9 +175,8 @@ class Playlist:
             self.aleatorio = None
 
     def menu_playlist(self, biblioteca, elegir_cancion):
-        """Submenú: agregar, eliminar, mover, seleccionar y mostrar."""
         while True:
-            print("\n--- Lista de reproduccion ---")
+            print(" Lista de reproduccion ---")
             print("1. Agregar cancion")
             print("2. Eliminar cancion")
             print("3. Mover cancion")
