@@ -1,6 +1,6 @@
 """
 ordenamiento.py — Ordenamiento de canciones (2.7 del PDF)
-Responsable: Chris
+Responsable: SEBAS
 Algoritmo:   Merge sort o quicksort del curso, sobre una copia (la biblioteca no cambia).
 Se conecta:  cancion.py, datos.py, main.py (opción 10)
 
