@@ -73,7 +73,7 @@ def mostrar_menu():
 
 # TODO (Chris): si la playlist está vacía al reproducir, llenarla con 10 aleatorias
 def reproducir():
-    if playlist.esta_vacia():
+    if biblioteca is not None and playlist.esta_vacia():
         playlist.llenar_aleatorio(biblioteca, 10)
     reproductor.menu_reproduccion()
 
@@ -95,7 +95,7 @@ OPCIONES = {
     2: buscador.menu_busqueda,
     3: lambda: playlist.menu_playlist(biblioteca, elegir_cancion),
     4: playlist.mostrar,
-    5: reproductor.menu_reproduccion,
+    5: reproducir,
     6: agregar_a_cola,
     7: agregar_siguiente,
     8: lambda: favoritos.menu_favoritos(reproductor, elegir_cancion),
