@@ -15,10 +15,10 @@ class Ordenador:
 
     def ordenar(self, canciones, clave):
         """Regresa una copia ordenada de las canciones según la clave."""
-        # TODO (Chris): copiar las canciones y ordenarlas con el algoritmo del curso
-        raise NotImplementedError("Chris")
+        # TODO SEBAS: copiar las canciones y ordenarlas con el algoritmo del curso
+        raise NotImplementedError("Sebas")
 
     def menu_ordenar(self, biblioteca):
         """Submenú: 1. Por nombre, 2. Por artista, 3. Por duración."""
-        # TODO (Chris): mostrar el submenú, ordenar e imprimir el resultado
-        raise NotImplementedError("Chris")
+        # TODO SEBAS: mostrar el submenú, ordenar e imprimir el resultado
+        raise NotImplementedError("Sebas")
