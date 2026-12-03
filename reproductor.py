@@ -17,10 +17,10 @@ class Reproductor:
 
     def __init__(self, playlist):
         self.playlist = playlist  # la lista que se esta reproduciendo 
-        self.cola = Deque()       # cola de reproduccion: final = agregar a cola, frente = agregar a siguiente
-        self.historial = Pila()   # lo ultimo que sono queda arriba
+        self.cola = Deque()       
+        self.historial = Pila()   
         self.actual = None        # la cancion que esta sonando, None si todavia no suena nada
-        self.de_la_cola = False   # True si la actual salio de la cola y no de la playlist
+        self.de_la_cola = False   
 
     def reproducir(self):
         """Imprime "Reproduciendo: ..." y guarda la canción en el historial."""
