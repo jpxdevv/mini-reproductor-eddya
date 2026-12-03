@@ -1,11 +1,8 @@
 """
 reproductor.py — Reproductor, cola e historial (2.2.2, 2.3 y 2.5 del PDF)
-Responsable: Sebastian 
+Responsable: Sebastian
 Estructuras: Deque (cola de reproducción y "agregar a siguiente") y Pila (historial).
 Se conecta:  cancion.py, playlist.py, favoritos.py, main.py (opciones 5, 6, 7 y 9)
-
-RECORDATORIO: no usar list.append/pop, sort(), sorted(), set ni collections.deque.
-Usar las clases de estructuras/.
 """
 from cancion import Cancion
 from estructuras.deque import Deque

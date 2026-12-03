@@ -1,11 +1,8 @@
 """
 datos.py — Datos de las canciones (2.1 del PDF)
 Responsable: Brandon
-Estructura:  Lista ligada (la biblioteca). El diccionario es la única excepción permitida.
+Estructura:  Lista ligada (la biblioteca).
 Se conecta:  cancion.py, main.py
-
-RECORDATORIO: no usar list.append/pop, sort(), sorted(), set ni collections.deque.
-Usar las clases de estructuras/.
 """
 from cancion import Cancion
 from estructuras.lista_ligada import ListaLigada

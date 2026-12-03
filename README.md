@@ -12,8 +12,6 @@ Todo funciona con **nuestras estructuras de datos**, no con las de Python.
 python3 main.py
 ```
 
-El menú abre desde el primer día. Lo que todavía no está hecho dice `Pendiente: lo hace <Nombre>`.
-
 ## Quién hace qué
 
 | Integrante | Archivos | Estructuras | Tareas |
@@ -21,9 +19,7 @@ El menú abre desde el primer día. Lo que todavía no está hecho dice `Pendien
 | **Brandon** | `cancion.py`, `datos.py`, `busqueda.py` | Lista ligada, Árbol binario de búsqueda ×3 | Datos de canciones y búsqueda por nombre, artista y álbum |
 | **Juan Pablo** | `playlist.py` | Lista doble circular | Lista de reproducción, repetir y aleatorio |
 | **Sebas** | `reproductor.py` | Deque, Pila | Cola, "agregar a siguiente", historial y reproductor |
-| **Chris** | `favoritos.py`, `ordenamiento.py`, `main.py` | Árbol binario de búsqueda (por ID), Merge sort / quicksort | Favoritos, ordenamiento, menú principal y documento LaTeX |
-
-Busca los `# TODO (Tu nombre)` en tus archivos: ahí dice lo que te toca.
+| **Chris** | `favoritos.py`, `ordenamiento.py`, `main.py` | Árbol binario de búsqueda (por ID), Merge sort | Favoritos, ordenamiento, menú principal y documento LaTeX |
 
 ## `estructuras/`
 
@@ -37,30 +33,30 @@ Busca los `# TODO (Tu nombre)` en tus archivos: ahí dice lo que te toca.
 ## Checklists
 
 ### Brandon
-- [ ] `datos.py` con al menos 30 canciones (con repetidos: tres "Callaita", mismo artista, mismo álbum)
-- [ ] `cargar_canciones()` y `mostrar_biblioteca()`
-- [ ] `ArbolBusqueda`: `insertar`, `buscar`, `inorden`
-- [ ] `Buscador` con tres árboles y `menu_busqueda()`
-- [ ] Probar que "callaita" muestre las tres
+- [x] `datos.py` con al menos 30 canciones (con repetidos: tres "Callaita", mismo artista, mismo álbum)
+- [x] `cargar_canciones()` y `mostrar_biblioteca()`
+- [x] `ArbolBusqueda`: `insertar`, `buscar`, `inorden`
+- [x] `Buscador` con tres árboles y `menu_busqueda()`
+- [x] Probar que "callaita" muestre las tres
 
 ### Juan Pablo
-- [ ] `agregar`, `eliminar`, `mostrar`, `mover`, `seleccionar`
-- [ ] `cancion_actual`, `siguiente`, `anterior`
-- [ ] Repetir y aleatorio (sin tocar el orden original)
-- [ ] `llenar_aleatorio` con 10 canciones
-- [ ] `menu_playlist()`
+- [x] `agregar`, `eliminar`, `mostrar`, `mover`, `seleccionar`
+- [x] `cancion_actual`, `siguiente`, `anterior`
+- [x] Repetir y aleatorio (sin tocar el orden original)
+- [x] `llenar_aleatorio` con 10 canciones
+- [x] `menu_playlist()`
 
 ### Sebas
-- [ ] `agregar_a_cola` (final) y `agregar_siguiente` (frente)
-- [ ] `reproducir`, `siguiente`, `anterior`, `cancion_actual`
-- [ ] `mostrar_historial` sin vaciar la pila
-- [ ] `menu_reproduccion()`
-- [ ] Probar: cola A, B, C + X como siguiente da X, A, B, C
+- [x] `agregar_a_cola` (final) y `agregar_siguiente` (frente)
+- [x] `reproducir`, `siguiente`, `anterior`, `cancion_actual`
+- [x] `mostrar_historial` sin vaciar la pila
+- [x] `menu_reproduccion()`
+- [x] Probar: cola A, B, C + X como siguiente da X, A, B, C
 
 ### Chris
-- [ ] `Favoritos`: `agregar` (sin repetidos), `eliminar`, `mostrar`, `como_playlist`, `menu_favoritos`
-- [ ] `Ordenador`: `ordenar` y `menu_ordenar`
-- [ ] `main.py`: `elegir_cancion` e integrar todo
+- [x] `Favoritos`: `agregar` (sin repetidos), `eliminar`, `mostrar`, `como_playlist`, `menu_favoritos`
+- [x] `Ordenador`: `ordenar` y `menu_ordenar`
+- [x] `main.py`: `elegir_cancion` e integrar todo
 - [ ] Documento en LaTeX con la plantilla del curso
 
 ## Calendario

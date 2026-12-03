@@ -2,11 +2,7 @@
 main.py — Menú principal (2.9 del PDF)
 Responsable: Chris
 Qué hace:    Carga las canciones, crea los objetos de cada quien y muestra el menú.
-             Si una opción todavía no está hecha, dice "Pendiente: lo hace <Nombre>".
 Se conecta:  todos los archivos.
-
-RECORDATORIO: no usar list.append/pop, sort(), sorted(), set ni collections.deque.
-Usar las clases de estructuras/.
 """
 from datos import cargar_canciones, mostrar_biblioteca
 from busqueda import Buscador
@@ -18,7 +14,6 @@ from ordenamiento import Ordenador
 
 def elegir_cancion():
     """Pide un ID y regresa esa canción de la biblioteca (la usan todos los menús)."""
-    # TODO (Chris): pedir el ID con try/except y buscarlo en la biblioteca
     if biblioteca is None:
         print("La biblioteca todavía no está cargada.")
         return None
@@ -37,7 +32,6 @@ def elegir_cancion():
 
 
 def agregar_a_cola():
-    # TODO (Chris): elegir una canción y pasársela a reproductor.agregar_a_cola
     cancion = elegir_cancion()
     if cancion is not None:
         reproductor.agregar_a_cola(cancion)
@@ -45,7 +39,6 @@ def agregar_a_cola():
 
 
 def agregar_siguiente():
-    # TODO (Chris): elegir una canción y pasársela a reproductor.agregar_siguiente
     cancion = elegir_cancion()
     if cancion is not None:
         reproductor.agregar_siguiente(cancion)
@@ -71,18 +64,13 @@ def mostrar_menu():
     print("0. Salir")
 
 
-# TODO (Chris): si la playlist está vacía al reproducir, llenarla con 10 aleatorias
 def reproducir():
     if biblioteca is not None and playlist.esta_vacia():
         playlist.llenar_aleatorio(biblioteca, 10)
     reproductor.menu_reproduccion()
 
 
-biblioteca = None
-try:
-    biblioteca = cargar_canciones()
-except NotImplementedError as quien:
-    print(f"Pendiente: cargar_canciones() lo hace {quien}")
+biblioteca = cargar_canciones()
 
 buscador = Buscador(biblioteca)
 playlist = Playlist()
@@ -118,8 +106,5 @@ if __name__ == "__main__":
         if opcion not in OPCIONES:
             print("Opción no válida.\n")
             continue
-        try:
-            OPCIONES[opcion]()
-        except NotImplementedError as quien:
-            print(f"Pendiente: lo hace {quien}")
+        OPCIONES[opcion]()
         print()

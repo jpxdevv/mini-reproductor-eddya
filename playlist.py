@@ -3,9 +3,6 @@ playlist.py — Lista de reproducción (2.2, 2.2.1, 2.2.2 y 2.8 del PDF)
 Responsable: Juan Pablo
 Estructura:  Lista doblemente ligada circular (estructuras/lista_doble_circular.py).
 Se conecta:  cancion.py, datos.py, reproductor.py, favoritos.py, main.py (opciones 3, 4 y 11)
-
-RECORDATORIO: no usar list.append/pop, sort(), sorted(), set ni collections.deque.
-Usar las clases de estructuras/.
 """
 import random
 
