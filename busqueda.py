@@ -84,9 +84,21 @@ class Buscador:
         while actual is not None:
             cancion = actual.item
             self.por_nombre.insertar(cancion.nombre, cancion)
-            self.por_artista.insertar(cancion.artista, cancion)
+            self._insertar_artistas(cancion)
             self.por_album.insertar(cancion.album, cancion)
             actual = actual.siguiente
+
+    def _insertar_artistas(self, cancion):
+        # si la cancion tiene varios artistas separados por coma ("Neton Vega, Fuerza Regida")
+        # la metemos una vez por cada artista para que buscar a cualquiera de ellos la encuentre
+        artista = ""
+        for letra in cancion.artista + ",":
+            if letra == ",":
+                if artista.strip() != "":
+                    self.por_artista.insertar(artista, cancion)
+                artista = ""
+            else:
+                artista += letra
 
     def buscar(self, criterio, texto):
         #busca coincidencias
