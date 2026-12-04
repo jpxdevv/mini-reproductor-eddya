@@ -15,9 +15,9 @@ python3 main.py
 ```
 
 ```
-=========================================
+
         DJ - El Sonidero de LCC
-=========================================
+
 
 1. Mostrar biblioteca
 2. Buscar cancion
