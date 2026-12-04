@@ -22,7 +22,7 @@ class Ordenador:
         return self._merge_sort(copia, clave)
 
     def _valor(self, cancion, clave):
-        # Normaliza textos a minusculas para que el orden alfabético no dependa de mayúsculas
+        # Normalizo textos a minusculas para que el orden alfabético no dependa de mayúsculas
         if clave == 1:
             return cancion.nombre.lower()
         if clave == 2:
@@ -32,11 +32,11 @@ class Ordenador:
 
     def _merge_sort(self, lista, clave):
         n = lista.size()
-        # Caso base: una lista vacía o de un solo elemento ya está ordenada
+        # Caso base: una lista vacia o de un solo elemento ya está ordenada
         if n <= 1:
             return lista
 
-        # Divide la lista ligada en dos mitades izq y der según el indice medio
+        # Divido la lista ligada en dos mitades izq y der según el indice medio
         mitad = n // 2
         izq = ListaLigada()
         der = ListaLigada()
@@ -68,7 +68,7 @@ class Ordenador:
                 resultado.insertar_final(y.item)
                 y = y.siguiente
 
-        # Agrega los elementos restantes si una sublista se agoto antes que la otra
+        # Agrego los elementos restantes si una sublista se agoto antes que la otra
         while x is not None:
             resultado.insertar_final(x.item)
             x = x.siguiente
