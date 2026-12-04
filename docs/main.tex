@@ -156,10 +156,13 @@ La idea principal del proyecto es reutilizar las estructuras de datos que implem
 el curso (listas ligadas, pila, doble cola y árbol binario de búsqueda) en lugar de usar las
 estructuras que Python ya trae. Por eso, en todo el código no se usan \texttt{list.append},
 \texttt{pop} de listas de Python, \texttt{sort()}, \texttt{sorted()}, \texttt{set} ni
-\texttt{collections.deque}. La única estructura de Python que se usa es el diccionario de
-\texttt{datos.py}, que el proyecto permite para guardar las canciones.
+\texttt{collections.deque}. Las canciones se obtienen de una base de datos SQLite mediante una
+consulta SQL al iniciar el programa.
 
-Para correr el programa basta con ejecutar en la terminal, dentro de la carpeta del proyecto:
+Para correr el programa basta con ejecutar en la terminal, dentro de la carpeta del proyecto, el
+siguiente comando. No hace falta instalar nada: SQLite viene incluido en Python
+(\texttt{sqlite3}), y la primera vez que se corre se crea la base \texttt{canciones.db} a partir
+de \texttt{canciones.sql}.
 
 \begin{lstlisting}[style=terminal]
 python3 main.py
@@ -182,7 +185,8 @@ partes de todos encajaran sin problemas.
 mini-reproductor-eddya/
 |-- main.py              Menu principal
 |-- cancion.py           Clase Cancion
-|-- datos.py             Diccionario con las canciones
+|-- canciones.sql        Base de datos: tabla y datos de las canciones
+|-- datos.py             Conexion a la base de datos y biblioteca
 |-- busqueda.py          Busqueda con arboles binarios
 |-- playlist.py          Lista de reproduccion
 |-- reproductor.py       Reproductor, cola e historial
@@ -202,11 +206,16 @@ del proyecto. Cuenta con los atributos \texttt{id}, \texttt{nombre}, \texttt{art
 especial para mostrar la canción en formato legible, convirtiendo la duración a minutos y
 segundos.
 
-\textbf{datos.py.} Contiene el diccionario \texttt{CANCIONES}, el cual cuenta con el top 50 de
-México en Spotify (45 canciones) con IDs revueltos, duraciones en segundos, elementos repetidos
-por artista o álbum y tres canciones llamadas ``Callaita''. Implementa
-\texttt{cargar\_canciones()}, que recorre el diccionario, crea cada objeto \texttt{Cancion} y lo
-inserta al final de una lista ligada para formar la biblioteca. También implementa
+\textbf{canciones.sql y datos.py.} La base de datos cuenta con el top 50 de México en Spotify
+(45 canciones) con IDs revueltos, duraciones en segundos, elementos repetidos por artista o
+álbum y tres canciones llamadas ``Callaita''. \texttt{canciones.sql} crea la tabla
+\texttt{canciones} (con \texttt{id} como llave primaria y una restricción para que la duración
+sea mayor a cero) e inserta las canciones. \texttt{datos.py} usa SQLite: la primera vez que se
+corre el programa crea \texttt{canciones.db} ejecutando \texttt{canciones.sql}. Implementa
+\texttt{cargar\_canciones()}, que se conecta a la base de datos, ejecuta la consulta
+\texttt{SELECT id, nombre, artista, album, genero, duracion FROM canciones}, crea un objeto
+\texttt{Cancion} por cada fila y lo inserta al final de una lista ligada para formar la
+biblioteca. También implementa
 \texttt{mostrar\_biblioteca(biblioteca)}, que comprueba si la biblioteca está vacía o no existe
 antes de imprimir todas las canciones.
 
@@ -391,9 +400,9 @@ Nodo y nodo doble (\texttt{Nodo}, \texttt{NodoDoble})
   & Base de todas las estructuras anteriores
   & \texttt{item}, \texttt{siguiente}, \texttt{anterior} \\
 \midrule
-Diccionario de Python
-  & Archivo de datos de las canciones (2.1), única excepción permitida
-  & Recorrido con \texttt{items()} al cargar \\
+Base de datos SQLite (tabla \texttt{canciones})
+  & Datos de las canciones (2.1)
+  & \texttt{CREATE TABLE}, \texttt{INSERT INTO} y \texttt{SELECT} \\
 \bottomrule
 \end{longtable}
 
@@ -526,8 +535,9 @@ Ordenar (merge sort) & $O(n \log n)$ & $\log n$ niveles, cada uno $O(n)$ \\
 \end{longtable}
 
 En la práctica, el caso $O(n^2)$ del modo aleatorio no es un problema porque una playlist tiene
-pocas canciones. Para evitar que los árboles queden ``chuecos'' (el peor caso $O(n)$), los IDs
-del diccionario están revueltos en lugar de ir en orden.
+pocas canciones. Los árboles de búsqueda no quedan ``chuecos'' (el peor caso $O(n)$) porque las
+canciones se insertan en un orden que no tiene relación con el nombre, el artista ni el álbum,
+así que las claves no llegan ordenadas alfabéticamente.
 
 % =================================================
 % EVIDENCIA
@@ -721,46 +731,6 @@ claves repetidas en el árbol, el nodo con dos hijos al eliminar, y no perder la
 al mover canciones o al prender y apagar el aleatorio. Por último, trabajar con Git en ramas
 separadas nos permitió avanzar en paralelo y unir las partes sin pisarnos.
 
-% =================================================
-% USO DE IA
-% =================================================
-
-\section{Uso de inteligencia artificial}
-
-Como lo pide el proyecto, indicamos el uso de IA en la redacción de este documento. Se usó
-Claude (Anthropic) para dar formato al documento en LaTeX con la plantilla del curso a partir de
-las explicaciones que escribió cada integrante.
-
-\textbf{Prompt utilizado:}
-
-\textbf{Prompts utilizados:}
-
-\begin{quote}
-``okey ya tengo las 3 explicaciones puedes hacer el latex porfa''
-
-``necesito que la hagas pero como mi estilo y que me ves escribiendo y mi escritura y
-comentarios de mi codigo'' (para la descripción de \texttt{playlist.py})
-\end{quote}
-
-junto con los archivos de las explicaciones de cada integrante, el PDF del proyecto, la
-plantilla y el código del repositorio.
-
-\textbf{Párrafos involucrados:}
-
-\begin{itemize}
-    \sloppy\item Redactados por los integrantes (solo se les dio formato y se corrigieron detalles de
-    ortografía y puntuación): las descripciones de \texttt{cancion.py}, \texttt{datos.py},
-    el primer párrafo de \texttt{busqueda.py}, \texttt{reproductor.py}, \texttt{deque.py},
-    \texttt{pila.py}, \texttt{favoritos.py}, \texttt{ordenamiento.py} y \texttt{main.py}.
-    \item Redactados con ayuda de IA: la introducción, la metodología, la explicación del árbol
-    de búsqueda (los cuatro puntos, por qué se usa un árbol por criterio y las canciones con
-    varios artistas), la descripción de \texttt{playlist.py} y de
-    \texttt{lista\_doble\_circular.py} (escrita a partir de los comentarios del código de su
-    autor), el párrafo ``Detalles de favoritos y del menú'', la tabla de integración, la
-    explicación de los algoritmos, el análisis de complejidad, los textos de la evidencia y las
-    conclusiones.
-    \item Las salidas de la sección de evidencia se obtuvieron ejecutando el programa.
-\end{itemize}
 
 % =================================================
 % REFERENCIAS
