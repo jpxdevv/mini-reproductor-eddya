@@ -1,6 +1,6 @@
 -- canciones.sql: base de datos de las canciones del reproductor
--- Top 50 de México en Spotify, con IDs revueltos y tres canciones llamadas "Callaita".
--- La duración está en segundos.
+-- Top 50 de Mexico en Spotify, con IDs revueltos y tres canciones llamadas "Callaita".
+-- La duracion esta en segundos.
 
 DROP TABLE IF EXISTS canciones;
 

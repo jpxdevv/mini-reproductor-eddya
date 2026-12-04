@@ -1,8 +1,8 @@
 """
 favoritos.py — Lista de favoritos (2.4 del PDF)
 Responsable: Chris
-Estructura:  Árbol binario de búsqueda por ID (estructuras/algoritmotreequeue.py).
-Se conecta:  cancion.py, playlist.py, reproductor.py, main.py (opción 8)
+Estructura:  Arbol binario de busqueda por ID (estructuras/algoritmotreequeue.py).
+Se conecta:  cancion.py, playlist.py, reproductor.py, main.py (opcion 8)
 """
 from cancion import Cancion
 from playlist import Playlist
@@ -10,7 +10,7 @@ from estructuras.algoritmotreequeue import ArbolNodo, BinaryTree
 
 
 class Favoritos:
-    """Favoritos sin repetidos, guardados en un árbol por ID."""
+    """Favoritos sin repetidos, guardados en un arbol por ID."""
 
     def __init__(self):
         self.arbol = BinaryTree()
@@ -29,7 +29,7 @@ class Favoritos:
     def agregar(self, cancion):
         """Agrega a favoritos; si ya estaba, avisa y regresa False."""
         if self._buscar(cancion.id) is not None:
-            print("Esta canción ya está en la lista")
+            print("Esta cancion ya esta en la lista")
             return False
         self.arbol.raiz = self._insertar(self.arbol.raiz, cancion)
         return True
@@ -44,9 +44,9 @@ class Favoritos:
         return nodo
 
     def eliminar(self, id):
-        """Quita de favoritos la canción con ese ID."""
+        """Quita de favoritos la cancion con ese ID."""
         if self._buscar(id) is None:
-            print("Esa canción no está en la lista")
+            print("Esa cancion no esta en la lista")
             return False
         self.arbol.raiz = self._eliminar(self.arbol.raiz, id)
         return True
@@ -99,18 +99,18 @@ class Favoritos:
 
     def _pedir_favorito(self):
         try:
-            id = int(input("ID de la canción: ").strip())
+            id = int(input("ID de la cancion: ").strip())
         except ValueError:
-            print("ID inválido.")
+            print("ID invalido.")
             return None
         nodo = self._buscar(id)
         if nodo is None:
-            print("Esa canción no está en favoritos.")
+            print("Esa cancion no esta en favoritos.")
             return None
         return nodo.valor
 
     def menu_favoritos(self, reproductor, elegir_cancion):
-        """Submenú: agregar, eliminar, mostrar y reproducir favoritos."""
+        """Submenu: agregar, eliminar, mostrar y reproducir favoritos."""
         while True:
             print("\n--- Favoritos ---")
             print("1. Agregar")
@@ -120,7 +120,7 @@ class Favoritos:
             print("5. Agregar a la cola")
             print("6. Agregar a siguiente")
             print("0. Volver")
-            op = input("Opción: ").strip()
+            op = input("Opcion: ").strip()
 
             if op == "1":
                 cancion = elegir_cancion()
@@ -146,8 +146,8 @@ class Favoritos:
                 cancion = self._pedir_favorito()
                 if cancion is not None:
                     reproductor.agregar_siguiente(cancion)
-                    print("Agregada para sonar a continuación.")
+                    print("Agregada para sonar a continuacion.")
             elif op == "0":
                 return
             else:
-                print("Opción inválida.")
+                print("Opcion invalida.")

@@ -2,7 +2,7 @@
 cancion.py — La clase Cancion
 =============================
 Responsable: Brandon
-Qué hace:    Define la clase Cancion que usan TODOS los demás archivos.
+Que hace:    Define la clase Cancion que usan TODOS los demas archivos.
 Estructura:  Ninguna (es el dato que guardan todas las estructuras).
 Se conecta:  datos.py, busqueda.py, playlist.py, reproductor.py, favoritos.py,
              ordenamiento.py, main.py

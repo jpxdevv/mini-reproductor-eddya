@@ -1,7 +1,7 @@
 """
-main.py — Menú principal (2.9 del PDF)
+main.py — Menu principal (2.9 del PDF)
 Responsable: Chris
-Qué hace:    Carga las canciones, crea los objetos de cada quien y muestra el menú.
+Que hace:    Carga las canciones, crea los objetos de cada quien y muestra el menu.
 Se conecta:  todos los archivos.
 """
 from datos import cargar_canciones, mostrar_biblioteca
@@ -13,21 +13,21 @@ from ordenamiento import Ordenador
 
 
 def elegir_cancion():
-    """Pide un ID y regresa esa canción de la biblioteca (la usan todos los menús)."""
+    """Pide un ID y regresa esa cancion de la biblioteca (la usan todos los menus)."""
     if biblioteca is None:
-        print("La biblioteca todavía no está cargada.")
+        print("La biblioteca todavia no esta cargada.")
         return None
     try:
-        id = int(input("ID de la canción: ").strip())
+        id = int(input("ID de la cancion: ").strip())
     except ValueError:
-        print("ID inválido.")
+        print("ID invalido.")
         return None
     actual = biblioteca.primero()
     while actual is not None:
         if actual.item.id == id:
             return actual.item
         actual = actual.siguiente
-    print("No existe una canción con ese ID.")
+    print("No existe una cancion con ese ID.")
     return None
 
 
@@ -42,7 +42,7 @@ def agregar_siguiente():
     cancion = elegir_cancion()
     if cancion is not None:
         reproductor.agregar_siguiente(cancion)
-        print("Agregada para sonar a continuación.")
+        print("Agregada para sonar a continuacion.")
 
 
 def mostrar_menu():
@@ -51,16 +51,16 @@ def mostrar_menu():
     print("=" * 41)
     print()
     print("1. Mostrar biblioteca")
-    print("2. Buscar canción")
-    print("3. Crear lista de reproducción")
-    print("4. Mostrar lista de reproducción")
+    print("2. Buscar cancion")
+    print("3. Crear lista de reproduccion")
+    print("4. Mostrar lista de reproduccion")
     print("5. Reproducir")
     print("6. Agregar a cola")
     print("7. Agregar a siguiente (inmediato)")
     print("8. Favoritos")
     print("9. Historial")
     print("10. Ordenar canciones")
-    print("11. Reproducción aleatoria")
+    print("11. Reproduccion aleatoria")
     print("0. Salir")
 
 
@@ -96,15 +96,15 @@ if __name__ == "__main__":
     while True:
         mostrar_menu()
         try:
-            opcion = int(input("Seleccione una opción: "))
+            opcion = int(input("Seleccione una opcion: "))
         except ValueError:
-            print("Escribe un número válido.\n")
+            print("Escribe un numero valido.\n")
             continue
         if opcion == 0:
             print("¡Hasta luego!")
             break
         if opcion not in OPCIONES:
-            print("Opción no válida.\n")
+            print("Opcion no valida.\n")
             continue
         OPCIONES[opcion]()
         print()

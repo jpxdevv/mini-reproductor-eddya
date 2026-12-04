@@ -46,7 +46,7 @@ def cargar_canciones():
 def mostrar_biblioteca(biblioteca):
    #opcion 1 del menu
     if biblioteca is None or biblioteca.is_empty():
-        print("La biblioteca está vacía.")
+        print("La biblioteca esta vacia.")
         return
     print("\n--- Biblioteca ---")
     biblioteca.mostrar()

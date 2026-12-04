@@ -1,5 +1,5 @@
 """
-playlist.py — Lista de reproducción (2.2, 2.2.1, 2.2.2 y 2.8 del PDF)
+playlist.py — Lista de reproduccion (2.2, 2.2.1, 2.2.2 y 2.8 del PDF)
 Responsable: Juan Pablo
 Estructura:  Lista doblemente ligada circular (estructuras/lista_doble_circular.py).
 Se conecta:  cancion.py, datos.py, reproductor.py, favoritos.py, main.py (opciones 3, 4 y 11)
@@ -11,7 +11,7 @@ from estructuras.lista_doble_circular import ListaDobleCircular
 
 
 class Playlist:
-    """Lista de reproducción con canción actual, repetir y aleatorio."""
+    """Lista de reproduccion con cancion actual, repetir y aleatorio."""
 
     def __init__(self):
         self.lista = ListaDobleCircular()  # todas las canciones
@@ -80,7 +80,7 @@ class Playlist:
         return True
 
     def seleccionar(self, posicion):
-        """Pone como actual la canción de esa posición."""
+        """Pone como actual la cancion de esa posicion."""
         nodo = self.lista.obtener_nodo(posicion)  # busco el nodo en esa posicion
         if nodo is None:                          # la posicion no existe
             print("Esa posicion no existe")
@@ -102,7 +102,7 @@ class Playlist:
         return self.actual.item
 
     def anterior(self):
-        """Regresa a la canción anterior."""
+        """Regresa a la cancion anterior."""
         if self.actual is None:                 # playlist vacia
             return None
         if self.actual is self.lista_activa().cabeza and not self.repetir:  # estoy  en la primera y no hay repetir

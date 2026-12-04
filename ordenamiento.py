@@ -2,17 +2,17 @@
 ordenamiento.py — Ordenamiento de canciones (2.7 del PDF)
 Responsable: Chris
 Algoritmo:   Merge sort sobre una copia (la biblioteca no cambia).
-Se conecta:  cancion.py, datos.py, main.py (opción 10)
+Se conecta:  cancion.py, datos.py, main.py (opcion 10)
 """
 from cancion import Cancion
 from estructuras.lista_ligada import ListaLigada
 
 
 class Ordenador:
-    """Ordena las canciones por nombre, artista o duración."""
+    """Ordena las canciones por nombre, artista o duracion."""
 
     def ordenar(self, canciones, clave):
-        """Regresa una copia ordenada de las canciones según la clave."""
+        """Regresa una copia ordenada de las canciones segun la clave."""
         copia = ListaLigada()
         actual = canciones.primero()
         while actual is not None:
@@ -66,19 +66,19 @@ class Ordenador:
         return resultado
 
     def menu_ordenar(self, biblioteca):
-        """Submenú: 1. Por nombre, 2. Por artista, 3. Por duración."""
+        """Submenu: 1. Por nombre, 2. Por artista, 3. Por duracion."""
         if biblioteca is None:
-            print("La biblioteca todavía no está cargada.")
+            print("La biblioteca todavia no esta cargada.")
             return
         print("\n--- Ordenar canciones ---")
         print("1. Por nombre")
         print("2. Por artista")
-        print("3. Por duración")
+        print("3. Por duracion")
         print("0. Volver")
-        op = input("Opción: ").strip()
+        op = input("Opcion: ").strip()
         if op == "0":
             return
         if op not in ("1", "2", "3"):
-            print("Opción inválida.")
+            print("Opcion invalida.")
             return
         self.ordenar(biblioteca, int(op)).mostrar()

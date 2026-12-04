@@ -1,9 +1,9 @@
 """
-busqueda.py — Búsqueda de canciones (2.6 del PDF)
+busqueda.py — Busqueda de canciones (2.6 del PDF)
 Responsable: Brandon
-Estructura:  Árbol binario de búsqueda (estructuras/algoritmotreequeue.py), uno por
-             nombre, otro por artista y otro por álbum. Cada nodo guarda una lista ligada.
-Se conecta:  cancion.py, datos.py, main.py (opción 2)
+Estructura:  Arbol binario de busqueda (estructuras/algoritmotreequeue.py), uno por
+             nombre, otro por artista y otro por album. Cada nodo guarda una lista ligada.
+Se conecta:  cancion.py, datos.py, main.py (opcion 2)
 """
 from cancion import Cancion
 from estructuras.lista_ligada import ListaLigada
@@ -24,7 +24,7 @@ class ArbolBusqueda:
         self.arbol = BinaryTree()
 
     def insertar(self, clave, cancion):
-        #Mete la canción con dicha clave si la clave ya existe la agrega a la lista de ese nodo
+        #Mete la cancion con dicha clave si la clave ya existe la agrega a la lista de ese nodo
         clave_norm = clave.strip().lower()
         self.arbol.raiz = self._insertar_nodo(self.arbol.raiz, clave_norm, cancion)
 
@@ -55,7 +55,7 @@ class ArbolBusqueda:
         return None
 
     def inorden(self):
-        #arbol en orden alfabético
+        #arbol en orden alfabetico
         self._inorden_nodo(self.arbol.raiz)
 
     def _inorden_nodo(self, nodo):
@@ -110,27 +110,27 @@ class Buscador:
     def menu_busqueda(self):
        #Busca segun lo que se pide
         while True:
-            print("\n--- Buscar canción ---")
+            print("\n--- Buscar cancion ---")
             print("1. Buscar por nombre")
             print("2. Buscar por artista")
-            print("3. Buscar por álbum")
+            print("3. Buscar por album")
             print("0. Volver")
-            op = input("Opción: ").strip()
+            op = input("Opcion: ").strip()
 
             if op == "0":
                 return
             if op not in ("1", "2", "3"):
-                print("Opción inválida.")
+                print("Opcion invalida.")
                 continue
 
             criterio = int(op)
             texto = input("Texto a buscar: ").strip()
             if texto == "":
-                print("No se encontró")
+                print("No se encontro")
                 continue
 
             resultados = self.buscar(criterio, texto)
             if resultados is None or resultados.is_empty():
-                print("No se encontró")
+                print("No se encontro")
             else:
                 resultados.mostrar()

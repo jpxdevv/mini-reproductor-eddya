@@ -1,7 +1,7 @@
 """
 reproductor.py — Reproductor, cola e historial (2.2.2, 2.3 y 2.5 del PDF)
 Responsable: Sebastian
-Estructuras: Deque (cola de reproducción y "agregar a siguiente") y Pila (historial).
+Estructuras: Deque (cola de reproduccion y "agregar a siguiente") y Pila (historial).
 Se conecta:  cancion.py, playlist.py, favoritos.py, main.py (opciones 5, 6, 7 y 9)
 """
 from cancion import Cancion
@@ -10,7 +10,7 @@ from estructuras.pila import Pila
 
 
 class Reproductor:
-    """Decide qué canción suena: primero la cola, luego la playlist."""
+    """Decide que cancion suena: primero la cola, luego la playlist."""
 
     def __init__(self, playlist):
         self.playlist = playlist  # la lista que se esta reproduciendo 
@@ -20,7 +20,7 @@ class Reproductor:
         self.de_la_cola = False   
 
     def reproducir(self):
-        """Imprime "Reproduciendo: ..." y guarda la canción en el historial."""
+        """Imprime "Reproduciendo: ..." y guarda la cancion en el historial."""
         if not self.de_la_cola:  # suena la actual de la playlist (respeta "seleccionar" y aleatorio)
             self.actual = self.playlist.cancion_actual()
        
@@ -35,7 +35,7 @@ class Reproductor:
         self.historial.push(self.actual)  # cada cancion que suena se apila en el historial
 
     def siguiente(self):
-        """Pasa a la siguiente: primero la cola; si está vacía, la playlist."""
+        """Pasa a la siguiente: primero la cola; si esta vacia, la playlist."""
         if not self.cola.is_empty():  # la cola tiene prioridad sobre la playlist
             self.actual = self.cola.eliminar_frente()  # sale de la cola al reproducirse
             self.de_la_cola = True
@@ -50,9 +50,9 @@ class Reproductor:
         self.reproducir()
 
     def anterior(self):
-        """Regresa a la canción anterior de la playlist."""
+        """Regresa a la cancion anterior de la playlist."""
         if self.playlist.esta_vacia():
-            print("No hay canción anterior")
+            print("No hay cancion anterior")
             return
         if self.de_la_cola:  # venia de la cola: regresamos a donde se quedo la playlist
             self.actual = self.playlist.cancion_actual()
@@ -60,14 +60,14 @@ class Reproductor:
             self.actual = self.playlist.anterior()
         self.de_la_cola = False
         if self.actual is None:
-            print("No hay canción anterior")
+            print("No hay cancion anterior")
             return
         self.reproducir()
 
     def cancion_actual(self):
-        """Muestra la canción que está sonando."""
+        """Muestra la cancion que esta sonando."""
         if self.actual is None:
-            print("No está sonando ninguna canción")
+            print("No esta sonando ninguna cancion")
         else:
             print(f"Sonando: {self.actual}")
         if not self.cola.is_empty():  # si hay cola, decimos cual sigue sin sacarla
@@ -75,20 +75,20 @@ class Reproductor:
         return self.actual
 
     def agregar_a_cola(self, cancion):
-        """Agrega la canción al final de la cola."""
+        """Agrega la cancion al final de la cola."""
         if cancion is None:
             return
         self.cola.insertar_final(cancion)  # se forma atras: respeta el orden en que llegaron
 
     def agregar_siguiente(self, cancion):
-        """Agrega la canción para que suene inmediatamente después."""
+        """Agrega la cancion para que suene inmediatamente despues."""
         if cancion is None:
             return
         self.cola.insertar_frente(cancion)  # se mete adelante de todos: suena despues de la actual
 
     def mostrar_cola(self):
-        """Muestra la cola de reproducción."""
-        print("Cola de reproducción:")
+        """Muestra la cola de reproduccion."""
+        print("Cola de reproduccion:")
         self.cola.mostrar()  # de adelante hacia atras; si esta vacia lo avisa
 
     def cargar_lista(self, playlist):
@@ -99,11 +99,11 @@ class Reproductor:
         print(" lista cargada. Usa 'Reproducir' para empezar.")
 
     def mostrar_historial(self, n):
-        """Muestra las últimas n canciones sin vaciar el historial."""
+        """Muestra las ultimas n canciones sin vaciar el historial."""
         if self.historial.is_empty():
-            print("Todavía no se ha reproducido ninguna canción")
+            print("Todavia no se ha reproducido ninguna cancion")
             return
-        print(f"Últimas {n} canciones (la más reciente primero):")
+        print(f"Ultimas {n} canciones (la mas reciente primero):")
         auxiliar = Pila()
         i = 0
         while i < n and not self.historial.is_empty():  # sacamos, imprimimos y guardamos en la auxiliar
@@ -115,23 +115,23 @@ class Reproductor:
             self.historial.push(auxiliar.pop())
 
     def menu_reproduccion(self):
-        """Submenú: reproducir, siguiente, anterior, ver actual, cola, repetir y aleatorio."""
+        """Submenu: reproducir, siguiente, anterior, ver actual, cola, repetir y aleatorio."""
         while True:
             print()
-            print("--- Reproducción ---")
+            print("--- Reproduccion ---")
             print("1. Reproducir")
             print("2. Siguiente")
             print("3. Anterior")
-            print("4. Ver canción actual")
+            print("4. Ver cancion actual")
             print("5. Ver cola")
             print("6. Repetir (prender/apagar)")
             print("7. Aleatorio (prender/apagar)")
             print("8. Ver historial")
             print("0. Regresar")
             try:
-                opcion = int(input("seleccione una opción: "))
+                opcion = int(input("seleccione una opcion: "))
             except ValueError:
-                print("escribe un número válido.")
+                print("escribe un numero valido.")
                 continue
             if opcion == 0:
                 return
@@ -160,4 +160,4 @@ class Reproductor:
             elif opcion == 8:
                 self.mostrar_historial(10)
             else:
-                print("opción no valida.")
+                print("opcion no valida.")
