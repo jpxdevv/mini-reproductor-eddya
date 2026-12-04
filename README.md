@@ -8,7 +8,7 @@ Todo funciona con **las estructuras de datos implementadas en el curso**, no con
 
 ## Cómo correrlo
 
-Requiere Python 3. No usa librerías externas: la base de datos es SQLite, que viene incluida en Python (`sqlite3`). La primera vez que se corre, se crea `canciones.db` a partir de `canciones.sql`.
+Requiere Python 3. No usa librerías externas: la base de datos es SQLite, que viene incluida en Python (`sql`). La primera vez que se corre, se crea `canciones.db` a partir de `canciones.sql`.
 
 ```bash
 python3 main.py
