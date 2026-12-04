@@ -1,0 +1,781 @@
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------
+% PAQUETES
+% ------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% ------------------------------------------------
+% CONFIGURACIÓN DE PÁGINA
+% ------------------------------------------------
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=3cm
+}
+
+\onehalfspacing
+
+% Configuración de hipervínculos
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% Configuración para el código y las salidas de la terminal
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black},
+    stringstyle=\color{red!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=lines,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    columns=fullflexible,
+    keepspaces=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¡}{{!`}}1 {¿}{{?`}}1
+}
+\lstdefinestyle{terminal}{
+    language={},
+    numbers=none,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{gray!10}
+}
+
+% ------------------------------------------------
+% DATOS DEL REPORTE
+% ------------------------------------------------
+
+\newcommand{\Universidad}{Universidad de Sonora}
+
+\newcommand{\Materia}{Algoritmos y estructura de datos}
+
+\newcommand{\Profesor}{David Herrera Sánchez}
+
+\newcommand{\Titulo}{Proyecto final: mini-reproductor de música\\[0.3cm]
+\large DJ - El Sonidero de LCC}
+
+\newcommand{\Fecha}{3 de diciembre de 2026}
+
+% ------------------------------------------------
+% DOCUMENTO
+% ------------------------------------------------
+
+\begin{document}
+
+% =================================================
+% PORTADA
+% =================================================
+
+\begin{titlepage}
+
+\centering
+
+\vspace*{1cm}
+
+\includegraphics[width=4cm]{EscudoUnison-0000.jpg}
+
+\vspace{1cm}
+
+{\Large\bfseries \Universidad\par}
+
+\vspace{0.5cm}
+
+\rule{\textwidth}{0.5pt}
+
+\vspace{1.5cm}
+
+{\LARGE\bfseries \Titulo\par}
+
+\vspace{1cm}
+
+{\Large
+\textbf{\Materia}
+\par}
+
+\vspace{1.5cm}
+
+\begin{tabular}{rl}
+\textbf{Estudiantes:} & Brandon Alejandro León Montaño \\
+                      & Juan Pablo Pasos Silva \\
+                      & Sebastián Morales Olea \\
+                      & Christian Villegas Márquez \\[0.4cm]
+\textbf{Profesor:}    & \Profesor
+\end{tabular}
+
+\vfill
+
+{\large \Fecha\par}
+
+\end{titlepage}
+
+
+% =================================================
+% ÍNDICE
+% =================================================
+
+\tableofcontents
+
+\newpage
+
+% =================================================
+% INTRODUCCIÓN
+% =================================================
+
+\section{Introducción}
+
+En este proyecto se desarrolló un mini-reproductor de música que funciona desde la terminal.
+El reproductor cuenta con una biblioteca de canciones, búsqueda por nombre, artista y álbum,
+lista de reproducción, cola de reproducción, la opción de ``agregar a siguiente'', lista de
+favoritos, historial, ordenamiento de canciones y reproducción aleatoria.
+
+La idea principal del proyecto es reutilizar las estructuras de datos que implementamos durante
+el curso (listas ligadas, pila, doble cola y árbol binario de búsqueda) en lugar de usar las
+estructuras que Python ya trae. Por eso, en todo el código no se usan \texttt{list.append},
+\texttt{pop} de listas de Python, \texttt{sort()}, \texttt{sorted()}, \texttt{set} ni
+\texttt{collections.deque}. La única estructura de Python que se usa es el diccionario de
+\texttt{datos.py}, que el proyecto permite para guardar las canciones.
+
+Para correr el programa basta con ejecutar en la terminal, dentro de la carpeta del proyecto:
+
+\begin{lstlisting}[style=terminal]
+python3 main.py
+\end{lstlisting}
+
+% =================================================
+% METODOLOGÍA
+% =================================================
+
+\section{Metodología}
+
+El proyecto se dividió entre los cuatro integrantes. Cada quien trabajó en su propia rama de
+Git y en sus propios archivos, y al final se unió todo en la rama principal del repositorio.
+Antes de programar se definió la clase \texttt{Cancion} y el nombre de cada método, para que las
+partes de todos encajaran sin problemas.
+
+\subsection{Organización de los archivos}
+
+\begin{lstlisting}[style=terminal]
+mini-reproductor-eddya/
+|-- main.py              Menu principal
+|-- cancion.py           Clase Cancion
+|-- datos.py             Diccionario con las canciones
+|-- busqueda.py          Busqueda con arboles binarios
+|-- playlist.py          Lista de reproduccion
+|-- reproductor.py       Reproductor, cola e historial
+|-- favoritos.py         Favoritos
+|-- ordenamiento.py      Ordenamiento con merge sort
+`-- estructuras/
+    |-- nodo.py, pila.py, cola.py, algoritmotreequeue.py   (vistas en clase)
+    `-- lista_ligada.py, lista_doble_circular.py,
+        deque.py, nodo_doble.py                            (hechas para el proyecto)
+\end{lstlisting}
+
+\subsection{Datos de las canciones (\texttt{cancion.py} y \texttt{datos.py})}
+
+\textbf{cancion.py.} Define la clase \texttt{Cancion}, que es con lo que trabajamos a lo largo
+del proyecto. Cuenta con los atributos \texttt{id}, \texttt{nombre}, \texttt{artista},
+\texttt{album}, \texttt{genero} y \texttt{duracion} (en segundos). También cuenta con un método
+especial para mostrar la canción en formato legible, convirtiendo la duración a minutos y
+segundos.
+
+\textbf{datos.py.} Contiene el diccionario \texttt{CANCIONES}, el cual cuenta con el top 50 de
+México en Spotify (45 canciones) con IDs revueltos, duraciones en segundos, elementos repetidos
+por artista o álbum y tres canciones llamadas ``Callaita''. Implementa
+\texttt{cargar\_canciones()}, que recorre el diccionario, crea cada objeto \texttt{Cancion} y lo
+inserta al final de una lista ligada para formar la biblioteca. También implementa
+\texttt{mostrar\_biblioteca(biblioteca)}, que comprueba si la biblioteca está vacía o no existe
+antes de imprimir todas las canciones.
+
+\subsection{Búsqueda de canciones (\texttt{busqueda.py})}
+
+Implementa la búsqueda de canciones usando árboles binarios de búsqueda construidos con
+\texttt{ArbolNodo} y \texttt{BinaryTree}, donde cada clave apunta a una \texttt{ListaLigada} de
+canciones. \texttt{ArbolBusqueda} normaliza las claves a minúsculas sin espacios extras, inserta
+comparando claves (izquierda si es menor, derecha si es mayor) y, si la clave ya existe, agrega
+la canción a la \texttt{ListaLigada} de ese mismo nodo en lugar de crear otro. Incluye
+\texttt{buscar} para regresar la lista de coincidencias (o \texttt{None} si no existe) e
+\texttt{inorden} para recorrer e imprimir el árbol en orden alfabético. Finalmente,
+\texttt{Buscador} crea los tres árboles (por nombre, artista y álbum) a partir de la biblioteca
+y maneja \texttt{menu\_busqueda()} para buscar según el criterio elegido y mostrar todas las
+coincidencias o ``No se encontró''.
+
+Como lo pide el proyecto, explicamos el árbol de búsqueda en específico:
+
+\begin{itemize}
+    \item \textbf{Qué información se almacena en cada nodo:} cada nodo guarda una
+    \textit{entrada} con dos cosas: la clave (por ejemplo el nombre en minúsculas) y una lista
+    ligada con todas las canciones que tienen esa clave.
+    \item \textbf{Qué atributo se usa como clave:} depende del árbol. En el árbol por nombre la
+    clave es \texttt{nombre}, en el de artista es \texttt{artista} y en el de álbum es
+    \texttt{album}, siempre en minúsculas y sin espacios al inicio o al final.
+    \item \textbf{Cómo se realiza la búsqueda:} se empieza en la raíz y se compara el texto
+    buscado con la clave del nodo. Si es igual se regresa su lista de canciones; si es menor se
+    baja por la izquierda y si es mayor por la derecha. Si se llega a un hueco vacío, la
+    canción no existe.
+    \item \textbf{Qué sucede con las claves repetidas:} no se crea otro nodo. La canción se agrega
+    a la lista ligada del nodo que ya tiene esa clave. Por eso al buscar ``callaita'' salen las
+    tres canciones y no solo la primera.
+\end{itemize}
+
+\textbf{¿Por qué un árbol por criterio?} Un árbol binario de búsqueda solo puede estar ordenado
+por una clave. Si usáramos un solo árbol ordenado por nombre, buscar por artista obligaría a
+recorrer el árbol completo. Con un árbol por criterio, cada búsqueda baja solo por un camino del
+árbol correcto. Los tres árboles guardan referencias a los mismos objetos \texttt{Cancion}, así
+que no se duplican las canciones, solo los nodos.
+
+Cuando una canción tiene varios artistas separados por coma (por ejemplo
+``Neton Vega, Fuerza Regida''), se inserta una vez por cada artista en el árbol de artistas.
+Así, buscar a cualquiera de los dos encuentra la canción.
+
+\subsection{Lista de reproducción (\texttt{playlist.py})}
+
+\textbf{playlist.py.} Define la clase \texttt{Playlist}, que es la lista de reproducción. Las
+canciones viven en una lista doblemente ligada circular, y aparte guardo el nodo de la canción
+que está sonando, si repetir está prendido y la lista revuelta del aleatorio (\texttt{None} si
+está apagado). Guardo el nodo y no la canción porque así para avanzar nada más hago
+\texttt{actual.siguiente} y para regresar \texttt{actual.anterior}. \texttt{agregar()} inserta
+la canción al final y si era la primera pasa a ser la actual. \texttt{eliminar(id)} primero busca
+el nodo dándole vuelta a la lista hasta encontrarlo; si es la que está sonando, la actual pasa a
+la siguiente y después lo quito de la lista. \texttt{mostrar()} le da solo una vuelta a la lista
+contando con un índice, porque como es circular nunca llega a \texttt{None} y si no se cicla
+para siempre, y marca con \texttt{->} la que está sonando. \texttt{mover(origen, destino)} saca
+la canción de la posición origen y la mete en destino; si era la que estaba sonando apunto la
+actual al nodo nuevo, porque si no se queda apuntando a un nodo que ya no está en la lista.
+\texttt{seleccionar(posicion)} busca el nodo de esa posición y lo pone como actual.
+
+\texttt{siguiente()} y \texttt{anterior()} mueven la actual un nodo para adelante o para atrás.
+Si llego al final (o al principio) y repetir está apagado regresan \texttt{None}, y si está
+prendido dan la vuelta solos por ser circular. \texttt{alternar\_repetir()} prende o apaga
+repetir. \texttt{llenar\_aleatorio()} mete 10 canciones al azar de la biblioteca sin repetir
+cuando la playlist está vacía, y si piden más de las que hay, baja el número al tamaño de la
+biblioteca para que no se quede en un ciclo infinito. \texttt{alternar\_aleatorio()} arma una
+segunda lista revuelta sin tocar la original: la que está sonando va primero y las demás las saco
+al azar de una copia, como barajar cartas. Al apagarlo busco la canción actual en la lista
+original y sigo desde ahí. Si se agrega, elimina o mueve una canción con el aleatorio prendido,
+primero lo apago para que las dos listas no se desfasen. \texttt{menu\_playlist()} es el submenú
+con agregar, eliminar, mover, seleccionar y mostrar.
+
+\textbf{estructuras/lista\_doble\_circular.py.} Lista hecha con \texttt{NodoDoble} donde cada
+nodo apunta al anterior y al siguiente, y el último apunta al primero. Insertar al final es
+$O(1)$ porque el último es \texttt{cabeza.anterior}. Insertar o eliminar en una posición es
+$O(n)$ porque hay que llegar a ella, pero eliminar un nodo que ya tengo es $O(1)$. En el
+proyecto se usa para la playlist, para el aleatorio y para reproducir los favoritos.
+
+\subsection{Reproductor, cola e historial (\texttt{reproductor.py})}
+
+Define la clase \texttt{Reproductor}, que decide qué canción suena: primero la cola y luego la
+playlist. Guarda la playlist que se está reproduciendo, una \texttt{Deque} para la cola de
+reproducción, una \texttt{Pila} para el historial, la canción actual y una bandera que indica si
+esa canción salió de la cola. \texttt{reproducir()} imprime la canción actual y la apila en el
+historial. \texttt{siguiente()} saca la canción del frente de la cola si hay alguna. Si la cola
+está vacía le pide la siguiente a la playlist, que ya respeta los modos repetir y aleatorio, y si
+no queda ninguna muestra ``Fin de la lista''. \texttt{anterior()} regresa a la canción anterior
+de la playlist; si lo que sonaba venía de la cola, regresa a la canción donde se quedó la
+playlist en lugar de saltársela.
+
+\texttt{agregar\_a\_cola()} inserta la canción al final de la deque y
+\texttt{agregar\_siguiente()} la inserta al frente, para que suene justo después de la actual;
+las dos operaciones son $O(1)$. \texttt{cancion\_actual()} muestra lo que está sonando y, si hay
+cola, cuál sigue, sin sacarla. \texttt{mostrar\_cola()} imprime la cola de frente a final.
+\texttt{cargar\_lista()} cambia la playlist que se reproduce; \texttt{favoritos.py} la usa para
+reproducir los favoritos sin borrar la cola. \texttt{mostrar\_historial(n)} muestra las últimas
+$n$ canciones de la más reciente a la más antigua: las saca con \texttt{pop}, las imprime y las
+guarda en una pila auxiliar, y al final las regresa para que el historial quede igual que antes.
+\texttt{menu\_reproduccion()} es el submenú con reproducir, siguiente, anterior, ver canción
+actual, ver cola, repetir, aleatorio e historial.
+
+\textbf{estructuras/deque.py.}\\ Doble cola hecha con nodos doblemente enlazados
+(\texttt{NodoDoble}) y referencias al frente y al final, por lo que se puede insertar y eliminar
+por los dos extremos en $O(1)$. En el proyecto se usa como cola de reproducción:
+\texttt{insertar\_final} para agregar a la cola e \texttt{insertar\_frente} para agregar a
+siguiente.
+
+\textbf{estructuras/pila.py.} Pila vista en clase y copiada sin modificar, hecha con nodos
+enlazados. Funciona como LIFO: el último elemento que entra es el primero que sale, y
+\texttt{push}, \texttt{pop} y \texttt{top} son $O(1)$. En el proyecto se usa para el historial,
+porque la última canción que sonó queda arriba.
+
+\subsection{Favoritos, ordenamiento y menú principal}
+
+\textbf{favoritos.py.} Guarda las canciones favoritas sin repetidos en un árbol binario de
+búsqueda por ID. Permite agregar, eliminar, mostrar (ordenadas por ID), reproducirlas como
+playlist y mandarlas a la cola o a ``siguiente''.
+
+\textbf{ordenamiento.py.} Ordena la biblioteca por nombre, artista o duración con merge sort
+sobre una copia, sin modificar la biblioteca original, y muestra el resultado.
+
+\textbf{main.py.} Es el menú principal. Carga las canciones, crea los objetos de cada módulo y
+llama a la opción que elige el usuario.
+
+\textbf{Detalles de favoritos y del menú.} Antes de agregar una canción a favoritos se busca su
+ID en el árbol; si ya está, se avisa y no se inserta, así se evitan los repetidos. Para eliminar
+se cubren los tres casos del árbol: nodo hoja, nodo con un hijo y nodo con dos hijos (en este
+último se reemplaza por su sucesor, el menor del subárbol derecho). Para reproducir los
+favoritos se recorren en inorden y se meten a una \texttt{Playlist} nueva, por lo que se
+comportan como una lista de reproducción normal. En el menú principal, si el usuario va a
+reproducir y la playlist está vacía, se llena con 10 canciones aleatorias.
+
+% =================================================
+% TABLA DE INTEGRACIÓN
+% =================================================
+
+\section{Tabla de integración de estructuras}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}
+                  >{\raggedright\arraybackslash}p{4.6cm}
+                  >{\raggedright\arraybackslash}p{5.2cm}}
+\caption{Estructuras utilizadas en el mini-reproductor}\label{tab:integracion}\\
+\toprule
+\textbf{Estructura} & \textbf{Funcionalidad} & \textbf{Operaciones utilizadas} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Estructura} & \textbf{Funcionalidad} & \textbf{Operaciones utilizadas} \\
+\midrule
+\endhead
+Lista ligada sencilla (\texttt{ListaLigada})
+  & Biblioteca de canciones (2.1); lista de coincidencias en cada nodo de búsqueda (2.6); copias
+    y mitades del merge sort (2.7)
+  & \texttt{insertar\_final}, \texttt{primero}, \texttt{obtener}, \texttt{mostrar},
+    \texttt{size}, \texttt{is\_empty} \\
+\midrule
+Lista doblemente ligada circular (\texttt{ListaDoble\-Circular})
+  & Lista de reproducción (2.2), repetir (2.2.1), reproducir lista (2.2.2), reproducción
+    aleatoria (2.8) y favoritos como playlist (2.4)
+  & \texttt{insertar\_final}, \texttt{insertar\_en}, \texttt{eliminar\_nodo},
+    \texttt{eliminar\_en}, \texttt{obtener\_nodo}, \texttt{ultimo}, \texttt{size},
+    \texttt{is\_empty} \\
+\midrule
+Doble cola (\texttt{Deque})
+  & Cola de reproducción (2.3.1) y agregar a ``siguiente'' (2.3.2)
+  & \texttt{insertar\_final}, \texttt{insertar\_frente}, \texttt{eliminar\_frente},
+    \texttt{ver\_frente}, \texttt{mostrar}, \texttt{is\_empty} \\
+\midrule
+Pila (\texttt{Pila})
+  & Historial de reproducción (2.5)
+  & \texttt{push}, \texttt{pop}, \texttt{is\_empty} \\
+\midrule
+Árbol binario de búsqueda (\texttt{ArbolNodo}, \texttt{BinaryTree}), tres árboles
+  & Búsqueda por nombre, artista y álbum (2.6)
+  & Insertar (con lista para claves repetidas), buscar, recorrido inorden \\
+\midrule
+Árbol binario de búsqueda por ID
+  & Favoritos sin repetidos (2.4)
+  & Buscar, insertar, eliminar (hoja, un hijo y dos hijos), recorrido inorden \\
+\midrule
+Nodo y nodo doble (\texttt{Nodo}, \texttt{NodoDoble})
+  & Base de todas las estructuras anteriores
+  & \texttt{item}, \texttt{siguiente}, \texttt{anterior} \\
+\midrule
+Diccionario de Python
+  & Archivo de datos de las canciones (2.1), única excepción permitida
+  & Recorrido con \texttt{items()} al cargar \\
+\bottomrule
+\end{longtable}
+
+% =================================================
+% ALGORITMOS
+% =================================================
+
+\section{Explicación de los algoritmos utilizados}
+
+\subsection{Inserción en el árbol de búsqueda con claves repetidas}
+
+Se baja por el árbol comparando la clave. Si la clave ya existe, en lugar de crear otro nodo se
+agrega la canción a la lista ligada de ese nodo.
+
+\begin{lstlisting}[language=Python]
+def _insertar_nodo(self, nodo, clave, cancion):
+    if nodo is None:
+        return ArbolNodo(_EntradaClave(clave, cancion))
+    if clave < nodo.valor.clave:
+        nodo.izquierdo = self._insertar_nodo(nodo.izquierdo, clave, cancion)
+    elif clave > nodo.valor.clave:
+        nodo.derecho = self._insertar_nodo(nodo.derecho, clave, cancion)
+    else:
+        nodo.valor.canciones.insertar_final(cancion)  # clave repetida
+    return nodo
+\end{lstlisting}
+
+\subsection{Cola y ``agregar a siguiente'' con una doble cola}
+
+La misma deque resuelve las dos operaciones: agregar a la cola inserta al final (respeta el orden
+de llegada) y agregar a siguiente inserta al frente (tiene prioridad sobre la cola). Al pasar a
+la siguiente canción, el reproductor siempre saca primero del frente de la deque y solo cuando
+está vacía le pide la siguiente a la playlist. Así, con la cola \texttt{A -> B -> C}, agregar
+\texttt{X} a siguiente da el orden \texttt{actual -> X -> A -> B -> C}.
+
+\begin{lstlisting}[language=Python]
+def agregar_a_cola(self, cancion):
+    self.cola.insertar_final(cancion)   # se forma atras
+
+def agregar_siguiente(self, cancion):
+    self.cola.insertar_frente(cancion)  # se mete adelante de todos
+\end{lstlisting}
+
+\subsection{Reproducción aleatoria sin modificar el orden original}
+
+Al prender el modo aleatorio se construye una \textbf{segunda} lista doble circular y la original
+no se toca. Funciona como barajar cartas: la canción que está sonando se pone primero, las demás
+se copian a un ``montón'' y se van sacando de posiciones al azar hasta vaciarlo. Como cada
+canción sale del montón, nunca se repite. Al apagarlo se busca la canción actual en la lista
+original y se sigue desde ahí, en el orden original.
+
+\begin{lstlisting}[language=Python]
+while not copia.is_empty():  # barajamos: sacamos al azar del monton
+    pos = random.randint(0, copia.size() - 1)
+    self.aleatorio.insertar_final(copia.eliminar_en(pos))
+self.actual = self.aleatorio.cabeza
+\end{lstlisting}
+
+\subsection{Historial sin perder elementos}
+
+Para mostrar el historial hay que sacar elementos de la pila. Para no perderlos, cada canción que
+se saca se guarda en una pila auxiliar y al terminar se regresan todas a la pila original, que
+queda en el mismo orden.
+
+\begin{lstlisting}[language=Python]
+auxiliar = Pila()
+while i < n and not self.historial.is_empty():
+    cancion = self.historial.pop()
+    print(f"{i + 1}. {cancion}")
+    auxiliar.push(cancion)
+    i += 1
+while not auxiliar.is_empty():  # las regresamos
+    self.historial.push(auxiliar.pop())
+\end{lstlisting}
+
+\subsection{Merge sort sobre listas ligadas}
+
+Se copia la biblioteca a una lista ligada nueva para no modificar la original. Después, merge sort
+divide la lista en dos mitades, ordena cada mitad de forma recursiva y las mezcla comparando el
+primer elemento de cada una. La clave de comparación es el nombre o el artista en minúsculas, o
+la duración en segundos. Se eligió merge sort porque funciona bien con listas ligadas (no
+necesita acceso por índice) y siempre es $O(n \log n)$.
+
+% =================================================
+% COMPLEJIDAD
+% =================================================
+
+\section{Análisis de complejidad}
+
+En la tabla, $n$ es el número de canciones de la estructura, $h$ es la altura del árbol
+($h \approx \log n$ en promedio y $h = n$ en el peor caso, si el árbol queda ``chueco'') y $k$
+es el número de canciones que se muestran.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.2cm}
+                  >{\centering\arraybackslash}p{2.6cm}
+                  >{\raggedright\arraybackslash}p{4.3cm}}
+\caption{Complejidad de las principales operaciones}\label{tab:complejidad}\\
+\toprule
+\textbf{Operación} & \textbf{Complejidad} & \textbf{Motivo} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Operación} & \textbf{Complejidad} & \textbf{Motivo} \\
+\midrule
+\endhead
+Cargar la biblioteca & $O(n)$ & Se guarda el último nodo, insertar al final es $O(1)$ \\
+Mostrar biblioteca & $O(n)$ & Recorre todos los nodos \\
+\midrule
+Construir los tres árboles de búsqueda & $O(n\,h)$ & $n$ inserciones de costo $O(h)$ \\
+Buscar por nombre, artista o álbum & $O(h + k)$ & Baja un camino y muestra $k$ resultados \\
+\midrule
+Agregar a la playlist & $O(1)$ & Insertar al final de la lista circular \\
+Eliminar de la playlist por ID & $O(n)$ & Buscar es $O(n)$; desenlazar el nodo es $O(1)$ \\
+Mostrar, mover y seleccionar & $O(n)$ & Hay que llegar a la posición \\
+Siguiente, anterior, actual, repetir & $O(1)$ & Solo se mueve un apuntador \\
+Llenar con 10 aleatorias & $O(n)$ por canción & Revisar que no esté repetida \\
+Prender aleatorio & $O(n^2)$ & $n$ extracciones en posiciones al azar de $O(n)$ \\
+Apagar aleatorio & $O(n)$ & Buscar la actual en la original \\
+\midrule
+Agregar a cola y agregar a siguiente & $O(1)$ & Insertar en un extremo de la deque \\
+Sacar la siguiente de la cola & $O(1)$ & Eliminar del frente de la deque \\
+Registrar en el historial & $O(1)$ & \texttt{push} en la pila \\
+Mostrar las últimas $k$ del historial & $O(k)$ & $k$ \texttt{pop} y $k$ \texttt{push} \\
+\midrule
+Agregar, eliminar o buscar favorito & $O(h)$ & Un camino del árbol \\
+Mostrar favoritos y pasarlos a playlist & $O(n)$ & Recorrido inorden \\
+\midrule
+Ordenar (merge sort) & $O(n \log n)$ & $\log n$ niveles, cada uno $O(n)$ \\
+\bottomrule
+\end{longtable}
+
+En la práctica, el caso $O(n^2)$ del modo aleatorio no es un problema porque una playlist tiene
+pocas canciones. Para evitar que los árboles queden ``chuecos'' (el peor caso $O(n)$), los IDs
+del diccionario están revueltos en lugar de ir en orden.
+
+% =================================================
+% EVIDENCIA
+% =================================================
+
+\section{Evidencia de funcionamiento}
+
+Las siguientes salidas se obtuvieron ejecutando \texttt{main.py} en la terminal.
+
+\subsection{Menú principal}
+
+\begin{lstlisting}[style=terminal]
+=========================================
+        DJ - El Sonidero de LCC
+=========================================
+
+1. Mostrar biblioteca
+2. Buscar canción
+3. Crear lista de reproducción
+4. Mostrar lista de reproducción
+5. Reproducir
+6. Agregar a cola
+7. Agregar a siguiente (inmediato)
+8. Favoritos
+9. Historial
+10. Ordenar canciones
+11. Reproducción aleatoria
+0. Salir
+Seleccione una opción:
+\end{lstlisting}
+
+\subsection{Búsqueda con claves repetidas}
+
+Buscar ``callaita'' por nombre muestra las tres canciones, y buscar ``fuerza regida'' por artista
+encuentra también las canciones donde aparece junto con otros artistas.
+
+\begin{lstlisting}[style=terminal]
+--- Buscar canción ---
+Texto a buscar: callaita
+[101] Callaita - Bad Bunny, Tainy (Callaita) 4:10
+[102] Callaita - Bad Bunny, Tainy (Callaita) 4:10
+[103] Callaita - Bad Bunny, Tainy (Callaita) 4:10
+
+Texto a buscar: fuerza regida
+[42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+[17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+[68] caperuza - Fuerza Regida (caperuza) 2:59
+[91] Cuando No Era Cantante RMX - Remix - El Bogueto, Anuel AA, Fuerza Regida, Yung Beef (Remix) 5:27
+[3] TU SANCHO - Fuerza Regida (TU SANCHO) 2:57
+[32] EXCESOS - Fuerza Regida (EXCESOS) 3:07
+[65] COQUETA - Fuerza Regida, Grupo Frontera (COQUETA) 4:01
+[12] QUE ONDA - Calle 24, Chino Pacas, Fuerza Regida (QUE ONDA) 3:11
+\end{lstlisting}
+
+\subsection{Lista de reproducción: mover y seleccionar}
+
+Se agregaron cuatro canciones, se movió la de la posición 0 a la posición 2 (la flecha la sigue
+porque es la que está sonando) y después se seleccionó la posición 3.
+
+\begin{lstlisting}[style=terminal]
+-> 0. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+   1. [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+   2. [5] RIKI - Neton Vega (RIKI) 3:03
+   3. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+
+Posicion de la cancion: 0
+Nueva posicion: 2
+   0. [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+   1. [5] RIKI - Neton Vega (RIKI) 3:03
+-> 2. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+   3. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+
+Posicion: 3
+   0. [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+   1. [5] RIKI - Neton Vega (RIKI) 3:03
+   2. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+-> 3. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+\end{lstlisting}
+
+\subsection{Cola, agregar a siguiente e historial}
+
+Con la playlist Suzuki y Olimpo, se agregaron RIKI y Pvta Luna a la cola y BbY WOW con
+``agregar a siguiente''. BbY WOW suena antes que la cola, la cola respeta su orden y al final
+sigue la playlist. El historial muestra todo de la más reciente a la más antigua.
+
+\begin{lstlisting}[style=terminal]
+Cola de reproducción:
+[11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+[5] RIKI - Neton Vega (RIKI) 3:03
+[36] Pvta Luna - Neton Vega (Pvta Luna) 3:18
+
+Reproduciendo: [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+Reproduciendo: [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+Reproduciendo: [5] RIKI - Neton Vega (RIKI) 3:03
+Reproduciendo: [36] Pvta Luna - Neton Vega (Pvta Luna) 3:18
+Reproduciendo: [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+
+Últimas 10 canciones (la más reciente primero):
+1. [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+2. [36] Pvta Luna - Neton Vega (Pvta Luna) 3:18
+3. [5] RIKI - Neton Vega (RIKI) 3:03
+4. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+5. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+\end{lstlisting}
+
+\subsection{Reproducción aleatoria}
+
+La playlist original era Suzuki, Olimpo, RIKI, BbY WOW y Pvta Luna. Con el aleatorio prendido
+sonaron en otro orden, y al apagarlo la lista conserva su orden original.
+
+\begin{lstlisting}[style=terminal]
+aleatorio: encendido
+Reproduciendo: [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+Reproduciendo: [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+Reproduciendo: [5] RIKI - Neton Vega (RIKI) 3:03
+Reproduciendo: [36] Pvta Luna - Neton Vega (Pvta Luna) 3:18
+Reproduciendo: [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+Fin de la lista
+aleatorio: apagado
+
+   0. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+   1. [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+   2. [5] RIKI - Neton Vega (RIKI) 3:03
+-> 3. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
+   4. [36] Pvta Luna - Neton Vega (Pvta Luna) 3:18
+\end{lstlisting}
+
+\subsection{Playlist vacía: 10 canciones aleatorias}
+
+Si se elige reproducir sin haber creado una playlist, se llena sola con 10 canciones al azar.
+
+\begin{lstlisting}[style=terminal]
+--- Reproducción ---
+Reproduciendo: [77] Amor - Emmanuel Cortes (Amor) 3:19
+Reproduciendo: [49] La Ciudad del Sol - Omar Camacho, Oscar Maydon (La Ciudad del Sol) 3:26
+Reproduciendo: [57] La Formula - El Rabbanito (La Formula) 2:38
+\end{lstlisting}
+
+\subsection{Favoritos sin repetidos}
+
+Se agregaron Suzuki (42) y RIKI (5); al intentar agregar Suzuki otra vez se rechaza. Al
+mostrarlos salen ordenados por ID gracias al recorrido inorden del árbol.
+
+\begin{lstlisting}[style=terminal]
+--- Favoritos ---
+ID de la canción: 42
+Agregada a favoritos.
+ID de la canción: 5
+Agregada a favoritos.
+ID de la canción: 42
+Esta canción ya está en la lista
+ID de la canción: 17
+Agregada a favoritos.
+
+[5] RIKI - Neton Vega (RIKI) 3:03
+[17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+[42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+\end{lstlisting}
+
+\subsection{Ordenamiento por duración}
+
+\begin{lstlisting}[style=terminal]
+--- Ordenar canciones ---
+1. Por nombre
+2. Por artista
+3. Por duración
+Opción: 3
+[42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
+[14] MAÑA - Clave Especial (MAÑA) 2:01
+[63] King of Watches - Omar Camacho (King of Watches) 2:27
+[17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
+[57] La Formula - El Rabbanito (La Formula) 2:38
+[86] Ya Borracho - Herencia De Grandes (Ya Borracho) 2:38
+...
+\end{lstlisting}
+
+% =================================================
+% CONCLUSIONES
+% =================================================
+
+\section{Conclusiones}
+
+El proyecto nos permitió ver que cada estructura de datos sirve mejor para un problema distinto.
+La lista doble circular hace que avanzar, retroceder y repetir la playlist sea inmediato; la doble
+cola resuelve con una sola estructura tanto la cola como ``agregar a siguiente''; la pila es
+natural para el historial porque lo más reciente queda arriba; y el árbol binario de búsqueda
+permite buscar sin revisar toda la biblioteca y evitar favoritos repetidos.
+
+También aprendimos a cuidar los casos especiales: listas vacías, posiciones que no existen,
+claves repetidas en el árbol, el nodo con dos hijos al eliminar, y no perder la canción actual
+al mover canciones o al prender y apagar el aleatorio. Por último, trabajar con Git en ramas
+separadas nos permitió avanzar en paralelo y unir las partes sin pisarnos.
+
+% =================================================
+% USO DE IA
+% =================================================
+
+\section{Uso de inteligencia artificial}
+
+Como lo pide el proyecto, indicamos el uso de IA en la redacción de este documento. Se usó
+Claude (Anthropic) para dar formato al documento en LaTeX con la plantilla del curso a partir de
+las explicaciones que escribió cada integrante.
+
+\textbf{Prompt utilizado:}
+
+\textbf{Prompts utilizados:}
+
+\begin{quote}
+``okey ya tengo las 3 explicaciones puedes hacer el latex porfa''
+
+``necesito que la hagas pero como mi estilo y que me ves escribiendo y mi escritura y
+comentarios de mi codigo'' (para la descripción de \texttt{playlist.py})
+\end{quote}
+
+junto con los archivos de las explicaciones de cada integrante, el PDF del proyecto, la
+plantilla y el código del repositorio.
+
+\textbf{Párrafos involucrados:}
+
+\begin{itemize}
+    \sloppy\item Redactados por los integrantes (solo se les dio formato y se corrigieron detalles de
+    ortografía y puntuación): las descripciones de \texttt{cancion.py}, \texttt{datos.py},
+    el primer párrafo de \texttt{busqueda.py}, \texttt{reproductor.py}, \texttt{deque.py},
+    \texttt{pila.py}, \texttt{favoritos.py}, \texttt{ordenamiento.py} y \texttt{main.py}.
+    \item Redactados con ayuda de IA: la introducción, la metodología, la explicación del árbol
+    de búsqueda (los cuatro puntos, por qué se usa un árbol por criterio y las canciones con
+    varios artistas), la descripción de \texttt{playlist.py} y de
+    \texttt{lista\_doble\_circular.py} (escrita a partir de los comentarios del código de su
+    autor), el párrafo ``Detalles de favoritos y del menú'', la tabla de integración, la
+    explicación de los algoritmos, el análisis de complejidad, los textos de la evidencia y las
+    conclusiones.
+    \item Las salidas de la sección de evidencia se obtuvieron ejecutando el programa.
+\end{itemize}
+
+% =================================================
+% REFERENCIAS
+% =================================================
+
+\section{Referencias}
+
+\begin{itemize}
+    \item Cormen, T. H., Leiserson, C. E., Rivest, R. L. y Stein, C. (2022).
+    \textit{Introduction to Algorithms} (4.ª ed.). The MIT Press.
+
+    \item Weiss, M. A. (2014). \textit{Data Structures and Algorithm Analysis in C++}
+    (4.ª ed.). Pearson.
+
+    \item Material y código de clase de \Materia, Universidad de Sonora (2026).
+\end{itemize}
+
+\end{document}

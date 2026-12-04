@@ -46,6 +46,7 @@ python3 main.py
 | `favoritos.py` | Favoritos sin repetidos |
 | `ordenamiento.py` | Ordenamiento por nombre, artista o duración con merge sort |
 | `estructuras/` | Estructuras de datos del curso |
+| `docs/` | Documento del proyecto en LaTeX y PDF |
 
 ## Tabla de integración de estructuras
 
@@ -76,13 +77,13 @@ python3 main.py
 | Agregar, eliminar o buscar favorito | O(h) |
 | Ordenar (merge sort) | O(n log n) |
 
-La explicación completa de las funcionalidades, los algoritmos, la complejidad y la evidencia de funcionamiento está en el documento del proyecto.
+La explicación completa de las funcionalidades, los algoritmos, la complejidad y la evidencia de funcionamiento está en el documento del proyecto: [docs/Proyecto_final_DJ_Sonidero_LCC.pdf](docs/Proyecto_final_DJ_Sonidero_LCC.pdf) (fuente LaTeX en `docs/main.tex`).
 
 ## Equipo
 
 | Integrante | Parte |
 |---|---|
-| Brandon ([@Maquibot8970](https://github.com/Maquibot8970)) | Datos de las canciones y búsqueda |
-| Juan Pablo ([@jpxdevv](https://github.com/jpxdevv)) | Lista de reproducción, repetir y aleatorio |
-| Sebastián ([@Reczar11](https://github.com/Reczar11)) | Reproductor, cola e historial |
-| Chris ([@chrisvillegas-code](https://github.com/chrisvillegas-code)) | Favoritos, ordenamiento y menú principal |
+| Brandon Alejandro León Montaño ([@Maquibot8970](https://github.com/Maquibot8970)) | Datos de las canciones y búsqueda |
+| Juan Pablo Pasos Silva ([@jpxdevv](https://github.com/jpxdevv)) | Lista de reproducción, repetir y aleatorio |
+| Sebastián Morales Olea ([@Reczar11](https://github.com/Reczar11)) | Reproductor, cola e historial |
+| Christian Villegas Márquez ([@chrisvillegas-code](https://github.com/chrisvillegas-code)) | Favoritos, ordenamiento y menú principal |
