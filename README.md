@@ -4,11 +4,11 @@ Proyecto final de **Estructura de Datos y Algoritmos** (Universidad de Sonora).
 
 Mini-reproductor de música que funciona desde la terminal. Tiene biblioteca, búsqueda, lista de reproducción, cola, "agregar a siguiente", favoritos, historial, ordenamiento y reproducción aleatoria.
 
-Todo funciona con **las estructuras de datos implementadas en el curso**, no con las de Python: no se usa `list.append`, `pop` de listas, `sort()`, `sorted()`, `set` ni `collections.deque`. La única estructura de Python es el diccionario de `datos.py`, que guarda las canciones.
+Todo funciona con **las estructuras de datos implementadas en el curso**, no con las de Python: no se usa `list.append`, `pop` de listas, `sort()`, `sorted()`, `set` ni `collections.deque`. Las canciones se cargan desde una base de datos SQLite.
 
 ## Cómo correrlo
 
-Requiere Python 3. No usa librerías externas.
+Requiere Python 3. No usa librerías externas: la base de datos es SQLite, que viene incluida en Python (`sqlite3`). La primera vez que se corre, se crea `canciones.db` a partir de `canciones.sql`.
 
 ```bash
 python3 main.py
@@ -39,7 +39,8 @@ python3 main.py
 |---|---|
 | `main.py` | Menú principal: carga las canciones y llama a cada funcionalidad |
 | `cancion.py` | Clase `Cancion` (id, nombre, artista, álbum, género, duración) |
-| `datos.py` | Diccionario con las 45 canciones y carga de la biblioteca |
+| `canciones.sql` | Base de datos: tabla `canciones` con las 45 canciones |
+| `datos.py` | Se conecta a la base de datos, consulta las canciones y arma la biblioteca |
 | `busqueda.py` | Búsqueda por nombre, artista y álbum con árboles binarios de búsqueda |
 | `playlist.py` | Lista de reproducción, repetir y reproducción aleatoria |
 | `reproductor.py` | Reproductor, cola de reproducción, "agregar a siguiente" e historial |

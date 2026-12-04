@@ -34,3 +34,6 @@ Thumbs.db
 *.vrb
 *.xdv
 _minted*/
+
+# --- Base de datos (se genera sola a partir de canciones.sql) ---
+canciones.db
