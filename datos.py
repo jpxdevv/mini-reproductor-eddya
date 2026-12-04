@@ -28,12 +28,13 @@ def crear_base_de_datos():
 
 def cargar_canciones():
     # se conecta a la base de datos, hace la consulta y regresa una linked list con las canciones
-    if not os.path.exists(BASE_DE_DATOS):  # la primera vez que se corre se crea la base
+    conexion = sqlite3.connect(BASE_DE_DATOS)
+    cursor = conexion.cursor()
+    cursor.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'canciones'")
+    if cursor.fetchone() is None:  # la primera vez (o si la base quedo vacia) se crea la tabla
         crear_base_de_datos()
 
     biblioteca = ListaLigada()
-    conexion = sqlite3.connect(BASE_DE_DATOS)
-    cursor = conexion.cursor()
     cursor.execute("SELECT id, nombre, artista, album, genero, duracion FROM canciones")
     for id_cancion, nombre, artista, album, genero, duracion in cursor:  # una fila por cancion
         biblioteca.insertar_final(Cancion(id_cancion, nombre, artista, album, genero, duracion))
