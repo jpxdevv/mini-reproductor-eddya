@@ -1,8 +1,8 @@
 """
 datos.py — Datos de las canciones (2.1 del PDF)
 Responsable: Brandon
-Estructura:  Lista ligada (la biblioteca).
-Base de datos: SQLite (canciones.db), creada a partir de canciones.sql.
+Estructura:  Lista ligada 
+Base de datos: SQLite, creada a partir de canciones.sql.
 Se conecta:  cancion.py, main.py
 """
 import os
