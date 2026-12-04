@@ -1,77 +1,88 @@
-# Mini-reproductor — DJ El Sonidero de LCC
+# DJ - El Sonidero de LCC
 
-Proyecto final de **Estructura de Datos y Algoritmos**: un mini-reproductor de música en terminal.
-Tiene biblioteca, búsqueda, lista de reproducción, cola, "agregar a siguiente", favoritos, historial, ordenamiento y aleatorio.
-Todo funciona con **nuestras estructuras de datos**, no con las de Python.
+Proyecto final de **Estructura de Datos y Algoritmos** (Universidad de Sonora).
 
-**Entrega: 3 y 4 de diciembre** · Exposición: máximo 10 minutos · El profe elige al azar quién presenta y quién explica
+Mini-reproductor de música que funciona desde la terminal. Tiene biblioteca, búsqueda, lista de reproducción, cola, "agregar a siguiente", favoritos, historial, ordenamiento y reproducción aleatoria.
+
+Todo funciona con **las estructuras de datos implementadas en el curso**, no con las de Python: no se usa `list.append`, `pop` de listas, `sort()`, `sorted()`, `set` ni `collections.deque`. La única estructura de Python es el diccionario de `datos.py`, que guarda las canciones.
 
 ## Cómo correrlo
+
+Requiere Python 3. No usa librerías externas.
 
 ```bash
 python3 main.py
 ```
 
-## Quién hace qué
+```
+=========================================
+        DJ - El Sonidero de LCC
+=========================================
 
-| Integrante | Archivos | Estructuras | Tareas |
-|---|---|---|---|
-| **Brandon** | `cancion.py`, `datos.py`, `busqueda.py` | Lista ligada, Árbol binario de búsqueda ×3 | Datos de canciones y búsqueda por nombre, artista y álbum |
-| **Juan Pablo** | `playlist.py` | Lista doble circular | Lista de reproducción, repetir y aleatorio |
-| **Sebas** | `reproductor.py` | Deque, Pila | Cola, "agregar a siguiente", historial y reproductor |
-| **Chris** | `favoritos.py`, `ordenamiento.py`, `main.py` | Árbol binario de búsqueda (por ID), Merge sort | Favoritos, ordenamiento, menú principal y documento LaTeX |
+1. Mostrar biblioteca
+2. Buscar canción
+3. Crear lista de reproducción
+4. Mostrar lista de reproducción
+5. Reproducir
+6. Agregar a cola
+7. Agregar a siguiente (inmediato)
+8. Favoritos
+9. Historial
+10. Ordenar canciones
+11. Reproducción aleatoria
+0. Salir
+```
 
-## `estructuras/`
+## Archivos
 
-| Archivo | Origen |
+| Archivo | Qué hace |
 |---|---|
-| `nodo.py`, `pila.py`, `cola.py`, `algoritmotreequeue.py` (árbol) | De clase, copiadas **sin modificar** |
-| `lista_ligada.py` (sencilla), `lista_doble.py`, `lista_circular.py`, `lista_doble_circular.py`, `deque.py`, `nodo_doble.py` | Hechas para el proyecto |
+| `main.py` | Menú principal: carga las canciones y llama a cada funcionalidad |
+| `cancion.py` | Clase `Cancion` (id, nombre, artista, álbum, género, duración) |
+| `datos.py` | Diccionario con las 45 canciones y carga de la biblioteca |
+| `busqueda.py` | Búsqueda por nombre, artista y álbum con árboles binarios de búsqueda |
+| `playlist.py` | Lista de reproducción, repetir y reproducción aleatoria |
+| `reproductor.py` | Reproductor, cola de reproducción, "agregar a siguiente" e historial |
+| `favoritos.py` | Favoritos sin repetidos |
+| `ordenamiento.py` | Ordenamiento por nombre, artista o duración con merge sort |
+| `estructuras/` | Estructuras de datos del curso |
 
-> No editen `estructuras/` sin avisar. Cada estructura tiene que usarse en al menos una funcionalidad.
+## Tabla de integración de estructuras
 
-## Checklists
+| Estructura | Funcionalidad | Operaciones utilizadas |
+|---|---|---|
+| Lista ligada sencilla (`ListaLigada`) | Biblioteca de canciones; lista de coincidencias en cada nodo de búsqueda; copias del merge sort | `insertar_final`, `primero`, `obtener`, `mostrar`, `size`, `is_empty` |
+| Lista doblemente ligada circular (`ListaDobleCircular`) | Lista de reproducción, repetir, reproducir lista, reproducción aleatoria y favoritos como playlist | `insertar_final`, `insertar_en`, `eliminar_nodo`, `eliminar_en`, `obtener_nodo`, `ultimo`, `size`, `is_empty` |
+| Doble cola (`Deque`) | Cola de reproducción y "agregar a siguiente" | `insertar_final`, `insertar_frente`, `eliminar_frente`, `ver_frente`, `mostrar`, `is_empty` |
+| Pila (`Pila`) | Historial de reproducción | `push`, `pop`, `is_empty` |
+| Árbol binario de búsqueda (×3) | Búsqueda por nombre, artista y álbum | Insertar (con lista para claves repetidas), buscar, inorden |
+| Árbol binario de búsqueda por ID | Favoritos sin repetidos | Buscar, insertar, eliminar (hoja, un hijo y dos hijos), inorden |
 
-### Brandon
-- [x] `datos.py` con al menos 30 canciones (con repetidos: tres "Callaita", mismo artista, mismo álbum)
-- [x] `cargar_canciones()` y `mostrar_biblioteca()`
-- [x] `ArbolBusqueda`: `insertar`, `buscar`, `inorden`
-- [x] `Buscador` con tres árboles y `menu_busqueda()`
-- [x] Probar que "callaita" muestre las tres
+`nodo.py`, `pila.py`, `cola.py` y `algoritmotreequeue.py` son los vistos en clase, sin modificar (`cola.py` lo importa `algoritmotreequeue.py`). `nodo_doble.py`, `lista_ligada.py`, `lista_doble_circular.py` y `deque.py` se implementaron para el proyecto.
 
-### Juan Pablo
-- [x] `agregar`, `eliminar`, `mostrar`, `mover`, `seleccionar`
-- [x] `cancion_actual`, `siguiente`, `anterior`
-- [x] Repetir y aleatorio (sin tocar el orden original)
-- [x] `llenar_aleatorio` con 10 canciones
-- [x] `menu_playlist()`
+## Complejidad de las operaciones principales
 
-### Sebas
-- [x] `agregar_a_cola` (final) y `agregar_siguiente` (frente)
-- [x] `reproducir`, `siguiente`, `anterior`, `cancion_actual`
-- [x] `mostrar_historial` sin vaciar la pila
-- [x] `menu_reproduccion()`
-- [x] Probar: cola A, B, C + X como siguiente da X, A, B, C
+`n` = canciones en la estructura, `h` = altura del árbol (≈ log n en promedio), `k` = canciones mostradas.
 
-### Chris
-- [x] `Favoritos`: `agregar` (sin repetidos), `eliminar`, `mostrar`, `como_playlist`, `menu_favoritos`
-- [x] `Ordenador`: `ordenar` y `menu_ordenar`
-- [x] `main.py`: `elegir_cancion` e integrar todo
-- [ ] Documento en LaTeX con la plantilla del curso
-
-## Calendario
-
-| Fecha | Qué debe estar listo |
+| Operación | Complejidad |
 |---|---|
-| **30 nov** | Repo creado, estructuras copiadas, `Cancion` subida |
-| **1 dic** | Cada parte funcionando por separado |
-| **2 dic** | Todo integrado y probado; cada quien con su parte del documento |
-| **3 dic** | Documento entregado y ensayo de la exposición |
+| Buscar por nombre, artista o álbum | O(h + k) |
+| Agregar a la playlist | O(1) |
+| Siguiente, anterior, repetir | O(1) |
+| Eliminar, mover o seleccionar en la playlist | O(n) |
+| Agregar a cola y agregar a siguiente | O(1) |
+| Registrar en el historial | O(1) |
+| Mostrar las últimas k del historial | O(k) |
+| Agregar, eliminar o buscar favorito | O(h) |
+| Ordenar (merge sort) | O(n log n) |
 
-## Reglas del equipo
+La explicación completa de las funcionalidades, los algoritmos, la complejidad y la evidencia de funcionamiento está en el documento del proyecto.
 
-1. **No usar estructuras de Python** (`list.append`, `pop`, `sort()`, `sorted()`, `set`, `collections.deque`). La única excepción es el diccionario de `datos.py`.
-2. **Cada estructura debe usarse al menos una vez.**
-3. **Los cuatro deben poder explicar todo el código.**
-4. No cambiar nombres de clases ni de métodos sin avisar.
-5. Cada quien trabaja en su rama y en sus archivos. Ver [CONTRIBUTING.md](CONTRIBUTING.md).
+## Equipo
+
+| Integrante | Parte |
+|---|---|
+| Brandon ([@Maquibot8970](https://github.com/Maquibot8970)) | Datos de las canciones y búsqueda |
+| Juan Pablo ([@jpxdevv](https://github.com/jpxdevv)) | Lista de reproducción, repetir y aleatorio |
+| Sebastián ([@Reczar11](https://github.com/Reczar11)) | Reproductor, cola e historial |
+| Chris ([@chrisvillegas-code](https://github.com/chrisvillegas-code)) | Favoritos, ordenamiento y menú principal |

@@ -173,7 +173,7 @@ class Playlist:
 
     def menu_playlist(self, biblioteca, elegir_cancion):
         while True:
-            print(" Lista de reproduccion ---")
+            print("\n--- Lista de reproduccion ---")
             print("1. Agregar cancion")
             print("2. Eliminar cancion")
             print("3. Mover cancion")
