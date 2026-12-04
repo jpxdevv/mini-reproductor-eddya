@@ -20,16 +20,16 @@ python3 main.py
 =========================================
 
 1. Mostrar biblioteca
-2. Buscar canción
-3. Crear lista de reproducción
-4. Mostrar lista de reproducción
+2. Buscar cancion
+3. Crear lista de reproduccion
+4. Mostrar lista de reproduccion
 5. Reproducir
 6. Agregar a cola
 7. Agregar a siguiente (inmediato)
 8. Favoritos
 9. Historial
 10. Ordenar canciones
-11. Reproducción aleatoria
+11. Reproduccion aleatoria
 0. Salir
 ```
 
