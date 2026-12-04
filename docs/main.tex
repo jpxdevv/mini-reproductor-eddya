@@ -164,9 +164,11 @@ siguiente comando. No hace falta instalar nada: SQLite viene incluido en Python
 (\texttt{sqlite3}), y la primera vez que se corre se crea la base \texttt{canciones.db} a partir
 de \texttt{canciones.sql}.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 python3 main.py
 \end{lstlisting}
+\end{minipage}
 
 % =================================================
 % METODOLOGÍA
@@ -181,6 +183,7 @@ partes de todos encajaran sin problemas.
 
 \subsection{Organización de los archivos}
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 mini-reproductor-eddya/
 |-- main.py              Menu principal
@@ -197,6 +200,7 @@ mini-reproductor-eddya/
     `-- lista_ligada.py, lista_doble_circular.py,
         deque.py, nodo_doble.py                            (hechas para el proyecto)
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Datos de las canciones (\texttt{cancion.py} y \texttt{datos.py})}
 
@@ -549,6 +553,7 @@ Las siguientes salidas se obtuvieron ejecutando \texttt{main.py} en la terminal.
 
 \subsection{Menú principal}
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 =========================================
         DJ - El Sonidero de LCC
@@ -568,12 +573,14 @@ Las siguientes salidas se obtuvieron ejecutando \texttt{main.py} en la terminal.
 0. Salir
 Seleccione una opcion:
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Búsqueda con claves repetidas}
 
 Buscar ``callaita'' por nombre muestra las tres canciones, y buscar ``fuerza regida'' por artista
 encuentra también las canciones donde aparece junto con otros artistas.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 --- Buscar cancion ---
 Texto a buscar: callaita
@@ -591,12 +598,14 @@ Texto a buscar: fuerza regida
 [65] COQUETA - Fuerza Regida, Grupo Frontera (COQUETA) 4:01
 [12] QUE ONDA - Calle 24, Chino Pacas, Fuerza Regida (QUE ONDA) 3:11
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Lista de reproducción: mover y seleccionar}
 
 Se agregaron cuatro canciones, se movió la de la posición 0 a la posición 2 (la flecha la sigue
 porque es la que está sonando) y después se seleccionó la posición 3.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 -> 0. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
    1. [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
@@ -616,6 +625,7 @@ Posicion: 3
    2. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
 -> 3. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Cola, agregar a siguiente e historial}
 
@@ -623,6 +633,7 @@ Con la playlist Suzuki y Olimpo, se agregaron RIKI y Pvta Luna a la cola y BbY W
 ``agregar a siguiente''. BbY WOW suena antes que la cola, la cola respeta su orden y al final
 sigue la playlist. El historial muestra todo de la más reciente a la más antigua.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 Cola de reproduccion:
 [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
@@ -642,12 +653,14 @@ Ultimas 10 canciones (la mas reciente primero):
 4. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
 5. [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Reproducción aleatoria}
 
 La playlist original era Suzuki, Olimpo, RIKI, BbY WOW y Pvta Luna. Con el aleatorio prendido
 sonaron en otro orden, y al apagarlo la lista conserva su orden original.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 aleatorio: encendido
 Reproduciendo: [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
@@ -664,23 +677,27 @@ aleatorio: apagado
 -> 3. [11] BbY WOW - KAROL G, Judeline, rusowsky (BbY WOW) 3:45
    4. [36] Pvta Luna - Neton Vega (Pvta Luna) 3:18
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Playlist vacía: 10 canciones aleatorias}
 
 Si se elige reproducir sin haber creado una playlist, se llena sola con 10 canciones al azar.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 --- Reproduccion ---
 Reproduciendo: [77] Amor - Emmanuel Cortes (Amor) 3:19
 Reproduciendo: [49] La Ciudad del Sol - Omar Camacho, Oscar Maydon (La Ciudad del Sol) 3:26
 Reproduciendo: [57] La Formula - El Rabbanito (La Formula) 2:38
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Favoritos sin repetidos}
 
 Se agregaron Suzuki (42) y RIKI (5); al intentar agregar Suzuki otra vez se rechaza. Al
 mostrarlos salen ordenados por ID gracias al recorrido inorden del árbol.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 --- Favoritos ---
 ID de la cancion: 42
@@ -696,9 +713,11 @@ Agregada a favoritos.
 [17] Olimpo - Neton Vega, Fuerza Regida (Olimpo) 2:29
 [42] Suzuki - Fuerza Regida (GTAVI: The Album) 1:51
 \end{lstlisting}
+\end{minipage}
 
 \subsection{Ordenamiento por duración}
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=terminal]
 --- Ordenar canciones ---
 1. Por nombre
@@ -713,6 +732,7 @@ Opcion: 3
 [86] Ya Borracho - Herencia De Grandes (Ya Borracho) 2:38
 ...
 \end{lstlisting}
+\end{minipage}
 
 % =================================================
 % CONCLUSIONES
@@ -731,6 +751,10 @@ claves repetidas en el árbol, el nodo con dos hijos al eliminar, y no perder la
 al mover canciones o al prender y apagar el aleatorio. Por último, trabajar con Git en ramas
 separadas nos permitió avanzar en paralelo y unir las partes sin pisarnos.
 
+\section{Uso de ia}
+Principalmente usamos claude de antropic para hacer uso de el entendimiento del programa,como conectar las
+bases de datos a python y que se pueda ejecutar en nuestro programa para hacerlo funcionar y en explicaciones 
+que no podiamos entender, algunos pasos de los algoritmos que no quedaban muy claros.
 
 % =================================================
 % REFERENCIAS
